@@ -1069,3 +1069,13 @@ Git author labels are copied from repository metadata; the student should confir
 | Browser developer tools | Intended evidence capture for network, token-expiry, and API behavior; required screenshots remain pending |
 
 **Conclusion:** The existing React/FastAPI application and public Vercel deployment are documented with implementation and verification boundaries. The report is structurally complete against the instructor's Parts A-E and evidence checklist, but the project submission is not evidence-complete: missing/partial requirements, demo-account preparation, live documentation confirmation, screenshots, final PDF, demo video, and form information remain explicit submission actions.
+## Application Screenshots
+
+### User Interface Screenshots
+[View User Screenshots (PDF)](users_ss.pdf)
+
+### Admin Dashboard Screenshots
+[View Admin Screenshots (PDF)](admin_ss.pdf)
+
+### Timestamps and Notes
+[View Timestamps and Notes (PDF)](Timestamps_and_Notes.pdf)
