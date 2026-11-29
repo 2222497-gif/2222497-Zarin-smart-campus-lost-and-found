@@ -60,8 +60,7 @@
   - E4. Future Work
   - E5. Sources, Libraries and Tools
 
-**List of Figures and Screenshots:** Figures are described in Part C; required screenshots S1-S21 are listed in Part D. Screenshots and final page numbers remain pending until captured and assembled in the PDF.
-
+**List of Figures and Screenshots:** Figures are described in Part C; required screenshots S1-S21 are listed in Part D. Application screenshots are provided in the linked User Screenshots and Admin Screenshots PDFs, with supporting timestamps and notes in a separate PDF.
 **List of Figures and Screenshots**
 
 | Number | Caption | Page |
