@@ -13,7 +13,7 @@
 **GitHub repository:** <https://github.com/2222497-gif/2222497-Zarin-smart-campus-lost-and-found><br>
 **Vercel frontend:** <https://campus-lost-found-medha.vercel.app>
 
-> **Evidence and accuracy note:** This report distinguishes implementation visible in the repository, automated/local verification, and the most recently recorded live deployment verification. Screenshots, demo accounts, the final PDF, and demo video were not found in the repository during this review. Their absence is marked **Pending**; no accounts, screenshots, sample records, or results have been fabricated. Production database contents and credentials were not inspected.
+>**Evidence and accuracy note:** This report distinguishes implementation visible in the repository, automated/local verification, and the most recently recorded live deployment verification. Application screenshots are now available in the linked User Screenshots, Admin Screenshots, and Timestamps and Notes PDFs below. Demo account details and the demo video were not found in this repository during this review; their availability has not been independently verified. No accounts, sample records, or results have been fabricated. Production database contents and credentials were not inspected.
 
 ## Table of Contents
 
