@@ -899,7 +899,7 @@ npm run build
 
 # Part D. Evidence: Screenshots of the Running Application
 
-All required screenshots below must be captured on the deployed Vercel URL with the address bar visible, relevant logged-in identity visible where applicable, and passwords/tokens masked. No screenshot files were found in the repository during this review; therefore all entries remain pending. The specific feature gaps noted below must be resolved or clearly explained rather than represented by a fabricated screen.
+All required screenshots below must be captured on the deployed Vercel URL with the address bar visible, relevant logged-in identity visible where applicable, and passwords/tokens masked. User and Admin screenshot evidence has been uploaded to the repository as PDF files. The corresponding screenshot references are documented in the uploaded evidence files. Please refer to the User Screenshots, Admin Screenshots, and Timestamps and Notes PDFs linked below. in the repository during this review; therefore all entries remain pending. The specific feature gaps noted below must be resolved or clearly explained rather than represented by a fabricated screen.
 
 ## D1. User Side
 
