@@ -2,25 +2,25 @@
 ## CSE309 Web Application & Internet
 ## Final Project Submission Report
 
-**Project title:** Smart Campus Lost and Found<br>
-**Student name:** Zarin Tabassum Medha\
-**Student ID:** 2222497\
-**Section:** 5\
-**Team number:** Individual\
-**Semester:** Autumn 2026\
-**Submission date:** 28 November 2026\
-**Submitted to:** Sayef Reyadh, Adjunct Lecturer, Department of Computer Science & Engineering<br>
-**GitHub repository:** <https://github.com/2222497-gif/2222497-Zarin-smart-campus-lost-and-found><br>
-**Vercel frontend:** <https://campus-lost-found-medha.vercel.app>
+**Project title:** Smart Campus Lost and Found
+<br>**Student name:** Zarin Tabassum Medha
+<br>**Student ID:** 2222497
+<br>**Section:** 5
+<br>**Team number:** Individual
+<br>**Semester:** Autumn 2026
+<br>**Submission date:** 28 November 2026
+<br>**Submitted to:** Sayef Reyadh, Adjunct Lecturer, Department of Computer Science & Engineering
+<br>**GitHub repository:** <https://github.com/2222497-gif/2222497-Zarin-smart-campus-lost-and-found>
+<br>**Vercel frontend:** <https://campus-lost-found-medha.vercel.app>
 
-> **Evidence and accuracy note:** This report distinguishes implementation visible in the repository, automated/local verification, and the most recently recorded live deployment verification. Screenshots, demo accounts, the final PDF, and demo video were not found in the repository during this review. Their absence is marked **Pending**; no accounts, screenshots, sample records, or results have been fabricated. Production database contents and credentials were not inspected.
+> **Evidence accuracy note (reviewed 1 December 2026):** This report distinguishes source-code implementation, executed automated tests, direct live HTTP verification, and available screenshot evidence. The three screenshot PDFs are committed on the remote `medha-frontend` branch: `users_ss.pdf` (10 pages), `admin_ss.pdf` (4 pages), and `Timestamps_and_Notes.pdf` (1 page). The separate `docs/PRD.md`, `docs/SRS.md`, and `docs/TDD.md` are present on remote `main` but are not in the local `medha-frontend` checkout reviewed here. Fourteen corresponding PNGs and a 7-minute-50.767-second demo recording are also present locally but are not committed on the feature branch. No account credentials or production database records are reproduced in this report.
 
 ## Table of Contents
 
 - 1. Executive Summary
   - 1.1 Project overview
-  - 1.2 What was built since the mid assessment
-  - 1.3 Live links
+  - 1.2 What was built
+  - 1.3 Live links and verification
 - Part A. Product Requirements (PRD)
   - A1. Problem Statement
   - A2. Users and Roles
@@ -48,11 +48,11 @@
   - C10. Deployment on Vercel
   - C11. Testing
 - Part D. Evidence: Screenshots of the Running Application
-  - D1. User Side
-  - D2. Security Behaviour
-  - D3. Admin Dashboard
-  - D4. Deployment
-  - D5. Tests
+  - D1. Evidence availability
+  - D2. User Side
+  - D3. Security Behaviour
+  - D4. Admin Dashboard
+  - D5. Deployment and Tests
 - Part E. Project Management and Conclusion
   - E1. How to Run and Test
   - E2. GitHub Work
@@ -60,343 +60,357 @@
   - E4. Future Work
   - E5. Sources, Libraries and Tools
 
-**List of Figures and Screenshots:** Figures are described in Part C; required screenshots S1-S21 are listed in Part D. Screenshots and final page numbers remain pending until captured and assembled in the PDF.
+## Status Definitions
 
-**List of Figures and Screenshots**
+| Status | Meaning |
+|---|---|
+| Implemented | Present in the application source and consistent with the repository state |
+| Implemented and tested | Present in source and covered by an executed automated test |
+| Partial | Some of the requested behaviour exists, but a required part is absent |
+| Not implemented | No implementation for the requested behaviour was found |
+| Evidence unavailable | The feature or result may exist in source, but direct screenshot, PDF, or live demonstration evidence was not found |
+| Not verified | The implementation cannot be confirmed at runtime or against the production environment from the available evidence |
 
-| Number | Caption | Page |
+## List of Figures and Screenshots
+
+| Number | Caption | Location/page status |
 |---|---|---|
-| Figure 1 | Use-case diagram | Pending |
-| Figure 2 | System architecture | Pending |
-| Figure 3 | Entity relationship diagram | Pending |
-| Figure 4 | JWT/session sequence diagram | Pending |
-| Figure 5 | Authorization flow | Pending |
-| Figure 6 | Vercel deployment layout | Pending |
-| S1 | Signup and login with validation error | Pending |
-| S2 | Logged-in item page, search/filter, and report workflow | Pending |
-| S3 | Profile and rejected incorrect-current-password attempt | Pending |
-| S4 | Sessions list and session revocation | Pending |
-| S5 | Group members and owner/member permissions | Pending |
-| S6 | RBAC denial and matching HTTP 403 | Pending |
-| S7 | Masked Authorization header and expired-token HTTP 401 | Pending |
-| S8 | Refresh request and returned token (storage differs from requested cookie) | Pending |
-| S9 | Banned user rejected on next request | Pending |
-| S10 | Admin overview statistics | Pending |
-| S11 | Admin user search, filters, and pagination | Pending |
-| S12 | Admin user detail with sessions/activity (feature not implemented) | Pending / unavailable |
-| S13 | Ban action and resulting banned state | Pending |
-| S14 | Moderation list and bulk action (feature not implemented) | Pending / unavailable |
-| S15 | Activity/audit log and triggering events | Pending |
-| S16 | Failed logins by IP and account (view is partial) | Pending |
-| S17 | Downloaded/opened audit CSV | Pending |
-| S18 | Vercel frontend production deployment and domain | Pending |
-| S19 | Vercel API environment variable names with values hidden | Pending |
-| S20 | Live API documentation | Pending |
-| S21 | Automated test output | Pending |
+| Figure 1 | Use-case diagram | Embedded in Part B of this Markdown report; no separate final-report PDF was supplied |
+| Figure 2 | System architecture | Embedded in Part C of this Markdown report; no separate final-report PDF was supplied |
+| Figure 3 | Entity relationship diagram | Embedded in Part C of this Markdown report; no separate final-report PDF was supplied |
+| Figure 4 | JWT/session sequence diagram | Embedded in Part C of this Markdown report; no separate final-report PDF was supplied |
+| Figure 5 | Authorization flow | Embedded in Part C of this Markdown report; no separate final-report PDF was supplied |
+| Figure 6 | Vercel deployment layout | Embedded in Part C of this Markdown report; no separate final-report PDF was supplied |
+| S1 | Signup and login evidence | `users_ss.pdf`, pp. 7-8: login screen and success; registration/validation error not shown |
+| S2 | Logged-in item page, search/filter, and report workflow | `users_ss.pdf`, pp. 1, 4, 10: item list/search/filter and report form |
+| S3 | Profile and password-change attempt | `users_ss.pdf`, pp. 2-3: profile/password form; rejected wrong-password attempt not shown |
+| S4 | Sessions list and revoke action | `users_ss.pdf`, p. 2: sessions and revoke control; revocation result not shown |
+| S5 | Group members and owner/member permissions | No group-member view in the supplied PDFs or local screenshots |
+| S6 | RBAC denial and HTTP 403 | Source/tests verify behaviour; no denial/Network-panel screenshot |
+| S7 | Masked Authorization header and expired-token HTTP 401 | No corresponding screenshot |
+| S8 | Refresh rotation and storage behaviour | Source/tests verify JSON refresh rotation; no corresponding screenshot |
+| S9 | Banned user rejection | Source implements rejection; no dedicated live/test screenshot |
+| S10 | Admin overview statistics | `admin_ss.pdf`, p. 4 |
+| S11 | Admin user search, filters, and pagination | `admin_ss.pdf`, pp. 2-3: search/filter controls and page navigation; changing pages is not demonstrated |
+| S12 | Admin user detail with sessions/activity | Not implemented; evidence unavailable |
+| S13 | Ban action and resulting banned state | `admin_ss.pdf`, pp. 2-3: ban controls; no resulting banned-state or ban-reason field |
+| S14 | Moderation list and bulk action | Not implemented; evidence unavailable |
+| S15 | Activity/audit log and triggering events | `admin_ss.pdf`, p. 1: audit entries and export control |
+| S16 | Failed logins by IP and account | `admin_ss.pdf`, p. 2: login-attempt cards with email/result/IP; no grouping/filtering |
+| S17 | Downloaded/opened audit CSV | Export control visible on `admin_ss.pdf`, p. 1; downloaded-file evidence unavailable |
+| S18 | Vercel production deployment and domain | `users_ss.pdf`, p. 5; timestamp notes identify the deployed domain; Vercel console screenshot unavailable |
+| S19 | Vercel environment variable names | Evidence unavailable |
+| S20 | Live API documentation | Not available: direct `/docs` check returned HTTP 404 |
+| S21 | Automated test output | 10-test run executed 1 December 2026; no test-output screenshot |
 
 # 1. Executive Summary
 
 ## 1.1 Project overview
 
-Smart Campus Lost and Found is a web application for campus visitors and signed-in users to browse, search, and report lost or found items. Signed-in users can manage their profile, password, and sessions. Group owners and members can share group-scoped item reports under fixed owner/member permissions. Administrators can view platform statistics, search and paginate users, change roles, ban or unban users, review login attempts and audit logs, and export audit logs as CSV.
+Smart Campus Lost and Found is a campus-oriented web application for reporting and browsing lost or found items. Public visitors can search public, ungrouped reports. Authenticated users can maintain a profile and password, manage revocable sessions, report items, and participate in groups. Group owners and members receive fixed contextual permissions. Administrators can view platform totals, search and paginate users, change roles, ban or unban accounts, review login attempts and audit records, and export audit records as CSV.
 
-**Stack:** React 19 with TypeScript and Vite; FastAPI and SQLAlchemy; PostgreSQL through psycopg (Neon is the intended/production database provider); Vercel Services.
+**Technology stack:** React 19.3 and TypeScript 7 with Vite 8 for the frontend; FastAPI and SQLAlchemy for the backend; PostgreSQL-compatible persistence with psycopg; Pydantic and PyJWT for validation and token handling; Argon2 password hashing through `pwdlib`; Vercel for frontend/API routing.
 
-## 1.2 What was built since the mid assessment
+## 1.2 What was built
 
-- **JWT authentication and sessions:** registration, login, short-lived signed access tokens, rotating refresh tokens, logout, session listing, and session revocation.
-- **Role-based access control and group sharing:** reusable backend permission checks, item ownership enforcement, group owner/member permissions, membership management, and confirmed group archiving that preserves item rows.
-- **Admin dashboard:** platform statistics, searchable and filtered paginated user list, role changes, ban/unban, login-attempt display, audit-log display, and CSV export.
-- **Audit and login controls:** authentication and important item/group/account actions are recorded; repeated failed logins for an email are rate-limited.
-- **Production deployment:** the public Vercel project `campus-lost-found-medha` serves the React application and routes API calls to FastAPI. The latest verified production commit is `9c8f6dc`.
+- Registration, login, JWT access tokens, rotating refresh tokens, logout, sessions, profile updates, and password changes.
+- System roles and reusable permission dependencies, item ownership checks, fixed group owner/member permissions, and private group-item visibility.
+- Public browsing and signed-in item CRUD, text search, Lost/Found filtering, image-as-data-URL upload, and group-scoped reports.
+- Group creation, settings, membership, member removal, and confirmed non-destructive archive.
+- Admin statistics, user search/role/status filters and pagination, role changes, ban/unban actions, login-attempt display, audit-log display, and CSV export.
+- SQLAlchemy startup table creation and a compatibility migration that adds a nullable `items.group_id` column while preserving existing rows.
+- Automated in-memory SQLite API tests and a successful production frontend build.
 
-The implementation does not include every dashboard/security feature listed in the instructor's requirements. Missing and partial items are identified in Parts B, C, and E rather than presented as completed.
+Implementation gaps include a password pepper, HttpOnly refresh-cookie delivery, per-member configurable permissions, an admin user-detail page, admin session revocation, bulk actions, content moderation, audit filters, grouped security analytics, and several unimplemented instructor-sample features. These gaps are described in the relevant requirements rather than presented as complete.
 
-## 1.3 Live links
+## 1.3 Live links and verification
 
 **Table 1. Project links and current verification**
 
 | Resource | Link or status |
 |---|---|
 | GitHub repository | <https://github.com/2222497-gif/2222497-Zarin-smart-campus-lost-and-found> |
-| Production frontend | <https://campus-lost-found-medha.vercel.app> — public; latest recorded deployment Ready at commit `9c8f6dc` |
-| API health | <https://campus-lost-found-medha.vercel.app/api/health> — latest recorded response: HTTP 200 |
-| Items API | <https://campus-lost-found-medha.vercel.app/api/items> — latest recorded response: HTTP 200; browser frontend request was observed |
-| API documentation | **Pending:** the live documentation URL was not confirmed in the deployment verification available for this report |
-| Demo video | **Pending:** 5-8 minute video has not been supplied |
-| Test account IDs/passwords | Not included here; create and verify the required accounts, then place credentials only in the PDF appendix |
+| Production frontend | <https://campus-lost-found-medha.vercel.app> — direct HTTP check on 1 December 2026 returned 200 |
+| API health | <https://campus-lost-found-medha.vercel.app/api/health> — direct HTTP check returned 200 |
+| Items API | <https://campus-lost-found-medha.vercel.app/api/items> — direct HTTP check returned 200 |
+| API documentation | <https://campus-lost-found-medha.vercel.app/docs> — direct HTTP check returned 404 |
+| Demo recording | `project record/2026-11-28 22-36-21.mp4` — present locally; duration 7 minutes 50.767 seconds in the accompanying notes |
+| Demo account credentials | Not reproduced; no repository or report source verifies approved production credentials |
 
 # Part A. Product Requirements (PRD)
 
 ## A1. Problem Statement
 
-Students who lose personal belongings on campus may not know where to report them or how to find reports made by other students. Reports can be scattered across informal messages or shared spaces, making it difficult to search by item, location, or date and to contact the person who reported a found item.
+The PRD identifies campus students and university staff/faculty as the target audience. These users need a practical way to report and find lost or found belongings. Informal messages and scattered posts make searching by item, location, description, or report date difficult. Group sharing also requires a clear distinction between public reports and reports visible only to a particular campus group.
 
-The project addresses that coordination problem with a campus-focused service for lost/found reports. Group sharing supports reports intended for a defined campus group while keeping the original reporter attached to each item. Account and administrator controls are intended to protect access and support platform oversight.
+The implemented application provides a single React interface and a persistent FastAPI API for public report browsing, authenticated account operations, group-scoped reports, and administrative oversight.
 
 ## A2. Users and Roles
 
 **Table 2. Users and roles**
 
-| Role | Who they are | Main tasks | What they must never be able to do |
+| Role | Who they are | Main tasks | Restrictions |
 |---|---|---|---|
-| Visitor | A person not signed in | Browse and search public, ungrouped reports; register or log in | Create, edit, or delete reports; view group-only items or group details |
-| User | An authenticated account holder who is not acting as a member/owner of a particular group | Create reports, manage own profile/password/sessions, search reports, create groups | Edit/delete another user's ungrouped item; access groups they do not belong to |
-| Group member | An authenticated user with a membership row for a group | View group items, create group items, edit/delete only their own group items | Edit/delete another member's item; manage group settings or membership; transfer item ownership |
-| Group owner | The user recorded as the group's `owner_id` | View/manage all items in the group, manage membership/settings, archive the group | Access a different group's private data without membership/ownership; change an item's original creator |
-| Admin | An account with the `admin` system role | View statistics/users/login attempts/audit logs, change roles, ban/unban users, export logs | Bypass group membership for private group items; ban or demote their own account through the implemented admin controls. **The code does not prevent an admin from banning another admin.** |
+| Visitor | Not authenticated | Browse public ungrouped items; register or log in | Cannot create/edit/delete reports or access private groups |
+| User | Authenticated account holder | Update profile/password; manage own sessions; create reports; create groups | Cannot edit/delete another user's ungrouped item or access a private group without ownership/membership |
+| Group member | Owner/member membership row exists | View/create group items; edit/delete own group items | Cannot manage group settings/members or edit/delete another member's item |
+| Group owner | `ItemGroup.owner_id` equals the account ID | Manage owned group settings/membership/items | No automatic access to private groups owned by another account |
+| Admin | System `role = "admin"` | View totals/users/login attempts/audit records; export logs; change roles; ban/unban | No implicit private-group access; can ban another admin; cannot ban or demote self |
 
-Group owner/member are contextual group roles stored through group ownership and membership, not additional values in the system-wide `users.role` field.
+System roles (`user`, `admin`) and contextual group roles (`owner`, `member`) are separate concepts.
 
 ## A3. Goals and Success Measures
 
 **Table 3. Goals and measures**
 
-| ID | Goal | Measure and observed status |
+| ID | Goal | Measure and verified status |
 |---|---|---|
-| G-01 | Make reports searchable and usable by visitors | Item list supports text search and Lost/Found filtering in the frontend. Live `/api/items` returned HTTP 200 in the latest recorded deployment verification. |
-| G-02 | Protect signed-in operations | Missing, invalid/tampered, and expired access tokens are expected to return HTTP 401; the automated test `test_missing_invalid_and_expired_access_tokens_return_401` covers these cases. |
-| G-03 | Enforce ownership and group boundaries | Automated tests cover another user's ungrouped item edit/delete denial, group visibility, member/owner permissions, and membership removal. |
-| G-04 | Keep sessions revocable | Refresh-token rotation, old access-token invalidation, logout, session listing, and revocation are covered by two session tests. |
-| G-05 | Support administrator oversight | Statistics, user search/filter/pagination, ban/unban, login attempts, audit records, and CSV export are implemented. Several requirements such as user detail, moderation, filters on audit/security views, and bulk actions remain incomplete. |
-| G-06 | Provide public production access | Latest recorded Vercel status: Ready at `9c8f6dc`; public frontend, `/api/health`, and `/api/items` were verified. |
-| G-07 | Prepare reproducible demo access | Required two admin and three normal user demo accounts and realistic demo records: **Pending**; none are documented or seeded by this repository. |
+| G-01 | Browsable reports | Implemented and live `/api/items` returned HTTP 200 |
+| G-02 | Protected operations | Implemented and tested for missing, invalid/tampered, and expired access tokens |
+| G-03 | Ownership and group boundaries | Implemented and covered by automated item/group tests |
+| G-04 | Revocable sessions | Implemented and covered by refresh, logout, and revocation tests |
+| G-05 | Administrative oversight | Core statistics, user management, login attempts, audit logs, and CSV export are implemented |
+| G-06 | Public deployment | Frontend, health, and items endpoints returned HTTP 200 on 1 December 2026 |
+| G-07 | Reproducible demo | Screenshot PDFs are on the remote feature branch and the recording/PNGs are local; approved account credentials and a final submitted report PDF are unavailable |
 
 ## A4. Scope and Non-Goals
 
 **In scope**
 
-- Registration, login, profile and password update, access/refresh tokens, logout, and user-owned session management.
-- Public and group-shared lost/found reports, search/filter, ownership restrictions, and image selection.
-- Fixed group owner/member permissions, group settings, membership management, and non-destructive group archiving.
-- Admin statistics, user list and role/ban controls, login-attempt and audit-log views, and audit CSV export.
-- FastAPI backend, SQLAlchemy data model, PostgreSQL-compatible persistence, automated API tests, and Vercel deployment.
+- Account registration, login, profile/password management, access/refresh tokens, logout, and session management.
+- Public and group-shared lost/found reports, search/filter, ownership restrictions, and image attachment.
+- Fixed group owner/member permissions, membership management, settings, and confirmed archive.
+- Admin totals, user filtering/pagination, role and ban controls, login attempts, audit logs, and CSV export.
+- FastAPI, SQLAlchemy, PostgreSQL-compatible persistence, automated tests, and Vercel routing.
 
-**Out of scope in the current implementation**
+**Out of scope or not implemented**
 
-- Per-member configurable group permissions; group permissions are fixed by owner/member role.
-- Item ownership transfer or deletion as a side effect of membership removal or group archive.
-- Admin content/group moderation, bulk user actions, admin access to group items without group membership, and an admin-wide session-revocation interface.
-- User-detail screens with session/activity history, audit-log filters, or a security analytics view grouped by account/IP.
-- Refresh-token delivery through an HttpOnly cookie; the current frontend stores tokens in `localStorage`.
-- Email verification, password reset, and account recovery flows.
-
-Some of these were requested by the instructor's sample. They are implementation gaps, not evidence that the requirements were waived.
+- Password pepper; password reset and email verification.
+- HttpOnly refresh-token cookies; refresh tokens are JSON responses stored in browser `localStorage`.
+- Individual configurable group member permissions.
+- Item ownership transfer.
+- Admin user-detail activity/session views.
+- Admin revocation of another user's sessions.
+- Bulk admin or bulk moderation actions.
+- Audit/action/date/actor filtering and IP/account grouping.
+- Production database record inspection or secret disclosure.
 
 **Assumptions and constraints**
 
-- The application is a browser-based React frontend and FastAPI API deployed as services in one Vercel project.
-- Backend configuration is supplied through environment variables; local `.env` files are not included in this report.
-- `VITE_API_URL` may be blank when the frontend uses Vercel's same-origin `/api/*` rewrite.
-- The project uses a PostgreSQL-compatible database; production records and schema were not inspected during this report revision.
-- The frontend includes responsive CSS breakpoints, but a full device/browser compatibility matrix has not been documented.
-- The final demo requires real, safe test accounts and realistic records in an approved demo database. This report does not create them.
+- `VITE_API_URL` may be blank for same-origin Vercel `/api/*` routing.
+- Backend configuration is supplied by environment variables.
+- PostgreSQL compatibility is represented by SQLAlchemy and the psycopg driver; the live production schema and data were not inspected.
+- Browser compatibility evidence is limited to the available 1920×1080 screenshots and recording.
 
 ## A5. User Stories
 
 **Table 4. User stories**
 
-| ID | User story | Implementation status |
+| ID | User story | Status |
 |---|---|---|
-| US-01 | As a visitor, I want to register with my name, email, and password so that I can report an item. | Implemented |
-| US-02 | As a user, I want to log in and refresh my session so that I can continue using protected features. | Implemented; refresh token is stored in browser `localStorage` |
-| US-03 | As a user, I want to update my profile and password so that my account information stays current. | Implemented |
-| US-04 | As a user, I want to review and revoke my own sessions so that I can end access from another device. | Implemented |
-| US-05 | As a user, I want to create and search lost/found reports so that campus items can be returned. | Implemented |
-| US-06 | As a user, I want to attach an image to a report so that an item can be recognized. | Implemented as a base64 data URL with a 1 MB client-side size limit |
-| US-07 | As a group owner, I want to create a group and add/remove members so that reports can be shared with a defined group. | Implemented |
-| US-08 | As a group member, I want to view group reports and manage only the reports I created so that shared ownership rules are respected. | Implemented and covered by API tests |
-| US-09 | As a group owner, I want to manage group settings and any report in my group so that the group remains manageable. | Implemented |
-| US-10 | As a group owner, I want to archive a group only after confirmation while preserving item rows. | Implemented and covered by an API test |
-| US-11 | As an admin, I want to see high-level platform statistics so that I can monitor system activity. | Implemented |
-| US-12 | As an admin, I want to search, filter, and paginate users so that I can find accounts to manage. | Implemented |
-| US-13 | As an admin, I want to change a user's role and ban/unban that account so that I can manage access. | Implemented; the separate admin safety rule preventing action against another admin is missing |
-| US-14 | As an admin, I want to review audit activity and export it as CSV so that I can retain an activity record. | Implemented without audit filters |
+| US-01 | As a visitor, I want to register so that I can report items. | Implemented |
+| US-02 | As a user, I want to log in and refresh my session. | Implemented and tested |
+| US-03 | As a user, I want to update profile/password. | Implemented |
+| US-04 | As a user, I want to review and revoke sessions. | Implemented and tested |
+| US-05 | As a user, I want to create/search/filter lost/found reports. | Implemented |
+| US-06 | As a user, I want to attach an image to a report. | Implemented; client-side base64 with 1 MB limit |
+| US-07 | As a group owner, I want to add/remove members. | Implemented |
+| US-08 | As a group member, I want to manage only my group reports. | Implemented and tested |
+| US-09 | As a group owner, I want to manage group settings/items. | Implemented |
+| US-10 | As a group owner, I want to confirm archive while preserving item rows. | Implemented and tested |
+| US-11 | As an admin, I want platform statistics. | Implemented |
+| US-12 | As an admin, I want to search/filter/paginate users. | Implemented |
+| US-13 | As an admin, I want to change roles and ban/unban users. | Implemented; another admin may be banned |
+| US-14 | As an admin, I want audit review and CSV export. | Implemented; no audit filters |
 
 # Part B. Software Requirements (SRS)
 
 ## B1. Introduction
 
-This SRS records the observable requirements and current implementation status for Smart Campus Lost and Found. It is intended for the student, instructor, tester, and maintainer. A status of **Gap** or **Partial** is an honest indication that a requested requirement is not fully implemented or verified.
+This section defines observable requirements and clearly separates implemented behaviour from partial, missing, and unverified features.
 
 **Definitions**
 
 | Term | Definition |
 |---|---|
-| JWT | JSON Web Token; a signed token carrying claims used by the API to authenticate a request |
-| Access token | Short-lived bearer JWT sent in the `Authorization` header |
-| Refresh token | Opaque random token exchanged for a new access/refresh pair; only its hash is stored by the backend |
-| RBAC | Role-based access control; a permission decision based on system role and, for groups, owner/member status |
-| Role | System role (`user` or `admin`) or contextual group role (`owner` or `member`) |
-| Permission | Named action such as `admin:access`, `group:item:view`, or `group:manage-members` |
-| Audit log | Database record of an actor, action, target, details, and timestamp |
+| JWT | Signed JSON Web Token used as a bearer credential |
+| Access token | Short-lived JWT carrying `sub`, `role`, `sid`, `jti`, `iat`, and `exp` |
+| Refresh token | Opaque random token exchanged for a new access/refresh pair |
+| RBAC | Role-based access control combined with group ownership/membership checks |
+| Audit log | Database record containing actor, action, target, details, and timestamp |
 
-**Relevant references (confirm which were consulted during implementation before final submission)**
+**References**
 
-- RFC 7519, JSON Web Token (JWT): <https://www.rfc-editor.org/rfc/rfc7519>
-- FastAPI documentation: <https://fastapi.tiangolo.com/>
-- SQLAlchemy documentation: <https://docs.sqlalchemy.org/>
-- React documentation: <https://react.dev/>
-- Vercel documentation: <https://vercel.com/docs>
-- Repository implementation and test sources listed in Part C and Part E.
+- RFC 7519: <https://www.rfc-editor.org/rfc/rfc7519>
+- FastAPI: <https://fastapi.tiangolo.com/>
+- SQLAlchemy: <https://docs.sqlalchemy.org/>
+- React: <https://react.dev/>
+- Vercel: <https://vercel.com/docs>
+- Repository source and tests cited throughout this report
+
+The concise [PRD](https://github.com/2222497-gif/2222497-Zarin-smart-campus-lost-and-found/blob/main/docs/PRD.md), [SRS](https://github.com/2222497-gif/2222497-Zarin-smart-campus-lost-and-found/blob/main/docs/SRS.md), and [TDD](https://github.com/2222497-gif/2222497-Zarin-smart-campus-lost-and-found/blob/main/docs/TDD.md) are available on remote `main` (merged through PRs #2, #6, and #7); they are absent from this local feature-branch checkout. Their stated baseline scope is:
+
+- **PRD:** campus students and staff/faculty report lost/found items, browse/search reports, and use authentication, roles, profile/post management, security, and deployment in the beta.
+- **SRS:** item create/read/update/delete, registration/login, RBAC, and admin removal of inappropriate posts; it sets a target of API responses under two seconds.
+- **TDD:** React/TypeScript, FastAPI/Python, SQLite or PostgreSQL, basic item CRUD routes, and an item schema containing a title, description, category, location, contact information, and creation timestamp.
+
+This report retains the more detailed implemented-feature and gap analysis below. In particular, admin item permission exists for ungrouped items, but a moderation queue/UI and group-wide admin moderation are not implemented. The SRS response-time target has not been measured. The implementation uses field names `item_name` and `item_type`, stores contact and email separately, and includes a creation timestamp; this differs from the TDD's conceptual item schema.
+
+The PRD's profile dashboard and own-post management scope is partly represented by the account profile/session view and owner controls on the shared item list; there is no separate dashboard limited to a user's posts.
 
 ## B2. Functional Requirements
 
-Each requirement below begins with “The system shall” and has a unique ID. **Implemented** means visible in source; **Tested** means the listed behavior also has automated test coverage; **Partial** and **Gap** identify limitations.
+**Table 5. Authentication requirements**
 
-**Table 5. Functional requirements — FR-AUTH**
-
-| ID | Requirement | Status / evidence |
+| ID | Requirement | Status and evidence |
 |---|---|---|
-| FR-AUTH-01 | The system shall allow a visitor to register with a valid name, email, and password and reject a duplicate email. | Implemented; registration route and schema validation |
-| FR-AUTH-02 | The system shall verify a submitted password against a stored password hash and return a generic invalid-credentials response for an incorrect email/password pair. | Implemented; `pwdlib` recommended password hasher; invalid credentials return 401 |
-| FR-AUTH-03 | The system shall use a separately managed password pepper in addition to the password hash. | **Gap:** no pepper is read or applied in the authentication code |
-| FR-AUTH-04 | The system shall issue an access JWT with user, role, session, token-ID, issued-at, and expiry claims and enforce a configurable lifetime no greater than 15 minutes. | Implemented; default 15 minutes; configuration validation limits it to 1-15 |
-| FR-AUTH-05 | The system shall issue a refresh token, store only its hash, rotate it on refresh, and reject reuse of the previous token. | Implemented and tested; refresh token is returned in JSON and stored in browser `localStorage`, not an HttpOnly cookie |
-| FR-AUTH-06 | The system shall support logout by revoking the corresponding server-side session. | Implemented; logout endpoint revokes a matching active session |
-| FR-AUTH-07 | The system shall allow a signed-in user to list and revoke only that user's sessions. | Implemented and tested |
-| FR-AUTH-08 | The system shall limit repeated failed login attempts and record login outcomes. | Implemented: five failures for the same email within 15 minutes lead to HTTP 429; **not covered by the current automated tests** and not limited by source IP |
-| FR-AUTH-09 | The system shall allow a signed-in user to update their own name and email and to change their password after verifying the current password. | Implemented; wrong current password returns 400 |
-| FR-AUTH-10 | The system shall reject a missing, invalid, tampered, or expired access token on a protected route with HTTP 401. | Implemented and tested |
-| FR-AUTH-11 | The system shall reject a banned user on the next protected request and prevent that user from refreshing a session. | Implemented in authentication and refresh checks; no dedicated automated test found |
+| FR-AUTH-01 | Register valid users and reject duplicate email | Implemented |
+| FR-AUTH-02 | Hash and verify passwords; return generic invalid credentials | Implemented with `pwdlib` Argon2; ordinary invalid credentials return 401 |
+| FR-AUTH-03 | Use a separately managed password pepper | Not implemented |
+| FR-AUTH-04 | Issue access JWT claims and enforce 1-15 minute lifetime | Implemented; 15-minute default |
+| FR-AUTH-05 | Rotate refresh tokens and reject reuse | Implemented and tested; returned through JSON, not an HttpOnly cookie |
+| FR-AUTH-06 | Revoke the corresponding session on logout | Implemented |
+| FR-AUTH-07 | List/revoke only the user's own sessions | Implemented and tested |
+| FR-AUTH-08 | Limit repeated failed logins and record outcomes | Implemented as five failures for one email within 15 minutes; not covered by the 10 automated tests |
+| FR-AUTH-09 | Update profile/password after current-password verification | Implemented; incorrect current password returns 400 |
+| FR-AUTH-10 | Reject missing/invalid/tampered/expired tokens | Implemented and tested |
+| FR-AUTH-11 | Reject banned users on protected requests and refresh | Implemented in source; dedicated automated test not found |
 
-**Table 6. Functional requirements — FR-RBAC**
+**Table 6. RBAC requirements**
 
-| ID | Requirement | Status / evidence |
+| ID | Requirement | Status and evidence |
 |---|---|---|
-| FR-RBAC-01 | The system shall distinguish the system roles `user` and `admin` and the contextual group roles `owner` and `member`. | Implemented |
-| FR-RBAC-02 | The system shall validate authentication and authorization on the backend for every protected operation. | Implemented through reusable dependencies and group/item checks |
-| FR-RBAC-03 | The system shall allow a user to edit or delete only their own ungrouped item, except that a system admin may manage ungrouped items. | Implemented; ownership test covers non-owner denial |
-| FR-RBAC-04 | The system shall create a group with the authenticated creator as its sole owner. | Implemented |
-| FR-RBAC-05 | The system shall allow only group owners and members to view group items and allow those members to create group items. | Implemented; membership/visibility tests cover access boundaries |
-| FR-RBAC-06 | The system shall allow a group member to edit or delete only items the member created. | Implemented and tested for editing another member's item |
-| FR-RBAC-07 | The system shall allow a group owner to manage group items, settings, and membership without transferring item creator ownership. | Implemented; group permissions are fixed, not individually configurable |
-| FR-RBAC-08 | The system shall allow an owner to assign or change individual member permissions. | **Gap:** the application has no per-member permission assignment model or endpoint |
-| FR-RBAC-09 | The system shall require owner authorization and explicit confirmation to archive a group and shall preserve its item records. | Implemented and tested; archive hides group items rather than deleting their rows |
-| FR-RBAC-10 | The system shall prevent admins from banning another admin and prevent an admin from removing their own admin role. | **Partial:** self-ban and self-demotion are blocked; banning another admin is not blocked |
-| FR-RBAC-11 | The system shall give a system admin no implicit access to a private group unless that admin is its owner or member. | Implemented; group authorization is based on group owner/membership, not admin role |
+| FR-RBAC-01 | Distinguish system and group roles | Implemented |
+| FR-RBAC-02 | Validate protected operations on the backend | Implemented |
+| FR-RBAC-03 | Owner/admin control over ungrouped item CRUD | Implemented and tested |
+| FR-RBAC-04 | Authenticated creator becomes sole group owner | Implemented |
+| FR-RBAC-05 | Owners/members may view/create group items | Implemented and tested |
+| FR-RBAC-06 | Members edit/delete own group items only | Implemented and tested |
+| FR-RBAC-07 | Owner manages any item/settings/membership | Implemented |
+| FR-RBAC-08 | Assign individual member permissions | Not implemented |
+| FR-RBAC-09 | Confirmed owner archive preserves item rows | Implemented and tested |
+| FR-RBAC-10 | Protect admin ban/demotion rules | Partial: self-ban and self-demotion blocked; other admin can be banned/demoted |
+| FR-RBAC-11 | No implicit admin access to private groups | Implemented |
 
-**Table 7. Functional requirements — FR-ADM**
+**Table 7. Administration requirements**
 
-| ID | Requirement | Status / evidence |
+| ID | Requirement | Status and evidence |
 |---|---|---|
-| FR-ADM-01 | The system shall display user, item, ban, admin, lost, and found totals to an admin. | Implemented |
-| FR-ADM-02 | The system shall provide an admin user list with name/email search, role and banned-status filters, and bounded pagination. | Implemented; limit maximum is 100; current UI requests pages of 20 |
-| FR-ADM-03 | The system shall provide an admin user-detail view containing the user's sessions and recent activity. | **Gap:** no user-detail endpoint or screen |
-| FR-ADM-04 | The system shall allow an admin to ban and unban a user and record the action. | Implemented; no reason field; self-ban prevented but another admin may be banned |
-| FR-ADM-05 | The system shall allow an admin to change a user's system role and record the action. | Implemented; an admin cannot demote their own account |
-| FR-ADM-06 | The system shall allow an admin to revoke a user's session from the admin interface. | **Gap:** users can revoke only their own sessions |
-| FR-ADM-07 | The system shall support bulk admin actions and report affected and skipped counts. | **Gap:** no bulk-action API or UI |
-| FR-ADM-08 | The system shall provide filtered content/group moderation and bulk moderation actions. | **Gap:** no moderation list/action surface |
-| FR-ADM-09 | The system shall provide filterable, paginated activity-log review. | **Partial:** audit logs are paginated; no date/action/actor filters |
-| FR-ADM-10 | The system shall provide a security view for failed logins grouped or filtered by IP and account. | **Partial:** paginated login attempts display email and IP, but have no filters, grouping, or separate security dashboard |
-| FR-ADM-11 | The system shall export audit logs to CSV. | Implemented; export contains all logs and does not apply view filters |
-| FR-ADM-12 | The system shall record important registration, login, session, profile/password, item, group, membership, and admin events. | Implemented for the listed route actions; verified event coverage varies and is not exhaustively tested |
+| FR-ADM-01 | Display platform totals | Implemented |
+| FR-ADM-02 | Name/email search, role/status filters, pagination | Implemented; limit 1-100 |
+| FR-ADM-03 | User detail with sessions/activity | Not implemented |
+| FR-ADM-04 | Ban/unban and record action | Implemented; no ban reason field |
+| FR-ADM-05 | Change system role and record action | Implemented |
+| FR-ADM-06 | Admin revoke another user's session | Not implemented |
+| FR-ADM-07 | Bulk admin actions and affected/skipped counts | Not implemented |
+| FR-ADM-08 | Filtered content/group moderation and bulk actions | Partial: admin item permission allows ungrouped item management through the item API, but no moderation queue/UI or bulk actions exist; private group items remain membership-scoped |
+| FR-ADM-09 | Filterable, paginated audit review | Partial: pagination only |
+| FR-ADM-10 | Failed-login security view grouped/filterable by IP/account | Partial: records include email/IP but no grouping/filtering |
+| FR-ADM-11 | Export audit logs to CSV | Implemented and test-verified |
+| FR-ADM-12 | Record important account/item/group/admin events | Implemented across route actions; exhaustive event testing not present |
 
-**Table 8. Functional requirements — FR-DOMAIN**
+**Table 8. Domain requirements**
 
-| ID | Requirement | Status / evidence |
+| ID | Requirement | Status and evidence |
 |---|---|---|
-| FR-DOMAIN-01 | The system shall allow visitors to browse public, ungrouped lost/found reports. | Implemented; group-scoped items are excluded for anonymous requests |
-| FR-DOMAIN-02 | The system shall allow an authenticated user to create a lost or found report with item details and retain the authenticated user's ID as creator. | Implemented; item creator is set server-side |
-| FR-DOMAIN-03 | The system shall allow an item creator to edit or delete their own report and reject another user's unauthorized operation. | Implemented and tested |
-| FR-DOMAIN-04 | The system shall allow the frontend to select and attach an image of at most 1 MB to an item report. | Implemented client-side as a base64 data URL; no separate object-storage service |
-| FR-DOMAIN-05 | The system shall allow users to search reports by item name, location, or description and filter by Lost/Found. | Implemented in the frontend |
-| FR-DOMAIN-06 | The system shall associate a group-shared report with its group while preserving its original creator. | Implemented and tested |
-| FR-DOMAIN-07 | The system shall stop a removed member from accessing group items without deleting or transferring those item rows. | Implemented and tested |
-| FR-DOMAIN-08 | The system shall validate item and group input using request schemas and return validation errors for invalid input. | Implemented with Pydantic field constraints; validation edge cases are not comprehensively tested |
+| FR-DOMAIN-01 | Visitor browsing of public reports | Implemented |
+| FR-DOMAIN-02 | Authenticated item creation with server-side creator | Implemented |
+| FR-DOMAIN-03 | Creator edit/delete and unauthorized rejection | Implemented and tested |
+| FR-DOMAIN-04 | Attach image no larger than 1 MB | Implemented as base64 in the browser |
+| FR-DOMAIN-05 | Search name/location/description and Lost/Found filter | Implemented in frontend source |
+| FR-DOMAIN-06 | Preserve group association and original creator | Implemented and tested |
+| FR-DOMAIN-07 | Remove member access without deleting/transferring items | Implemented and tested |
+| FR-DOMAIN-08 | Validate item/group input | Implemented using Pydantic and route checks |
 
 ## B3. Non-Functional Requirements
 
 **Table 9. Non-functional requirements**
 
-| ID | Area | Measurable requirement | Status / evidence |
+| ID | Area | Requirement | Status |
 |---|---|---|---|
-| NFR-01 | Security | The signing secret shall be supplied through environment configuration and contain at least 32 characters. | Implemented in auth configuration; secret value is intentionally omitted |
-| NFR-02 | Security | Invalid email/password login shall return a generic 401 detail rather than reveal whether an email exists. | Implemented for ordinary invalid credentials; banned accounts return a distinct 403 |
-| NFR-03 | Security | Access-token expiry shall be configurable from 1 through 15 minutes. | Implemented; default is 15 minutes |
-| NFR-04 | Performance | Admin user pagination shall return no more than 100 users per request. | Implemented and pagination is tested; response-time target has not been set or measured |
-| NFR-05 | Usability | Main layouts shall adapt at narrow viewport breakpoints and controls shall expose visible focus states. | Responsive CSS and `:focus-visible` styles are present; cross-device manual evidence pending |
-| NFR-06 | Usability | Long-running dashboard/session actions shall show loading state and user-visible errors. | Loading/error handling exists in several flows; UX consistency has not been systematically tested |
-| NFR-07 | Reliability | Existing item rows shall survive adding the nullable group association. | SQLite migration test verifies an existing row is preserved; production database migration has not been separately inspected |
-| NFR-08 | Maintainability | Authorization rules shall be centralized in a reusable RBAC module and covered by automated API tests. | `backend/rbac.py` and 10 backend tests are present |
-| NFR-09 | Reliability/security | Production CORS shall exclude localhost origins and allow only configured origins. | Implemented and unit-tested; live CORS headers were not separately captured as screenshot evidence |
+| NFR-01 | Security | Environment-provided signing secret of at least 32 characters | Implemented; value not disclosed |
+| NFR-02 | Security | Generic invalid-credential response | Implemented for ordinary invalid credentials |
+| NFR-03 | Security | Access lifetime from 1 through 15 minutes | Implemented |
+| NFR-04 | Performance | API responses under two seconds, as specified by the SRS | Not measured; no response-time benchmark was run |
+| NFR-05 | Usability | Responsive layouts and visible focus states | CSS evidence exists; cross-device manual verification unavailable |
+| NFR-06 | Reliability | Loading/error feedback | Present in major flows; not systematically tested |
+| NFR-07 | Reliability | Existing item rows survive migration | Tested using SQLite migration |
+| NFR-08 | Maintainability | Centralized RBAC and automated tests | Implemented: `backend/rbac.py` and 10 tests |
+| NFR-09 | Security | Production CORS excludes localhost origins | Implemented and unit-tested |
+| NFR-10 | Performance | Admin user-list requests return no more than 100 users | Implemented; maximum limit validated in source |
 
 ## B4. Roles and Permission Matrix
 
-“Admin” in the table means a system admin who is not automatically a group owner/member. Public item reads remain available to visitors. Private group access requires membership or ownership.
-
 **Table 10. Endpoint groups against roles**
 
-| Endpoint/action group | Visitor | User | Group member | Group owner | Admin without group membership |
+| Endpoint/action | Visitor | User | Member | Owner | Admin without group membership |
 |---|---|---|---|---|---|
-| Health endpoints | Yes | Yes | Yes | Yes | Yes |
-| Browse ungrouped items | Yes | Yes | Yes | Yes | Yes |
-| Read group items | No | No | Yes, for own groups | Yes, for owned groups | No |
-| Register/login | Yes | Yes | Yes | Yes | Yes |
-| Profile and own sessions | No | Own account | Own account | Own account | Own account |
+| Health | Yes | Yes | Yes | Yes | Yes |
+| Browse public items | Yes | Yes | Yes | Yes | Yes |
+| Read private group items | No | No | Own groups | Owned groups | No |
+| Registration/login | Yes | Yes | Yes | Yes | Yes |
+| Profile/own sessions | No | Own account | Own account | Own account | Own account |
 | Create ungrouped item | No | Yes | Yes | Yes | Yes |
-| Edit/delete ungrouped item | No | Own item | Own item | Own item | Admin permission applies |
+| Edit/delete ungrouped item | No | Own item | Own item | Own item | Admin override |
 | Create group | No | Yes | Yes | Yes | Yes |
-| Create group item | No | No | Yes, in group | Yes, in owned group | No, unless member/owner |
-| Edit/delete group item | No | No | Own item only | Any item in owned group | No, unless member/owner |
-| Group settings/archive | No | No | No | Own group | No, unless owner |
-| Add/remove group members | No | No | No | Own group | No, unless owner |
+| Create group item | No | No | Yes | Yes | No unless member/owner |
+| Edit/delete group item | No | No | Own item | Any owned-group item | No unless member/owner |
+| Manage group settings/archive/members | No | No | No | Own group | No unless owner |
 | Admin statistics/users/logs/export | No | No | No | No | Yes |
 
 **Table 11. Group permissions**
 
-| Permission | Owner | Member | Notes |
-|---|---|---|---|
-| View group items | Yes | Yes | Only while group is active and user is owner/member |
-| Create group item | Yes | Yes | Server assigns the creator from the authenticated user |
-| Edit own group item | Yes | Yes | Owner can also edit others' group items |
-| Delete own group item | Yes | Yes | Owner can also delete others' group items |
-| Edit/delete another member's item | Yes | No | Members receive 403 |
-| Change group name/description | Yes | No | Owner-only |
-| Add/remove group members | Yes | No | Owner-only |
-| Assign individual permission flags | No configurable mechanism | No configurable mechanism | Permissions are fixed by group role |
-| Archive group | Yes, with confirmation | No | Archive preserves item rows and ends group access |
-| Transfer item creator/ownership | No | No | Creator is retained; not a supported operation |
+| Permission | Owner | Member |
+|---|---|---|
+| View active group items | Yes | Yes |
+| Create group item | Yes | Yes |
+| Edit/delete own item | Yes | Yes |
+| Edit/delete another member's item | Yes | No |
+| Change name/description | Yes | No |
+| Add/remove members | Yes | No |
+| Assign individual permission flags | Not implemented | Not implemented |
+| Archive group | Yes, with confirmation | No |
+| Transfer item creator | Not implemented | Not implemented |
 
 **Table 12. Admin rules**
 
-| Rule | Current behavior |
+| Rule | Actual behavior |
 |---|---|
-| Admin cannot remove own admin role | Enforced by role-change endpoint |
-| Admin cannot ban self | Enforced by ban endpoint |
-| Admin cannot ban or demote another admin | **Not enforced for banning:** another admin can be banned; role change can demote another admin |
-| Admin automatically bypasses group membership | No; group access requires owner/member status |
+| Cannot remove own admin role | Enforced |
+| Cannot ban self | Enforced |
+| Cannot ban another admin | Not enforced |
+| Cannot demote another admin | Not enforced |
+| Automatically bypasses private groups | No |
+| Revokes another user's session | Not implemented |
 | Separate super-admin role | Not implemented |
-| Admin revokes another user's session | Not implemented |
 
 ## B5. Use Cases
 
-**Table 13. Use case descriptions**
+**Table 13. Use cases**
 
-| ID / use case | Actor and preconditions | Main flow | Alternative/error flow and status | Postcondition |
-|---|---|---|---|---|
-| UC-01: Log in and refresh | User has a registered, unbanned account; backend and database are available | 1. Submit email/password. 2. API verifies the hash. 3. API creates a session and returns access/refresh tokens. 4. Frontend stores both tokens and session ID. 5. On a 401, frontend attempts one refresh and retries the request once. | Invalid credentials: 401. Five recent failed attempts for the email: 429. Banned account: 403. Invalid/expired/reused refresh: 401. | Active session and a current access token, or no client session after refresh fails. |
-| UC-02: Create an item report | User is authenticated; selected group, if any, is accessible | 1. Fill item details and optional image. 2. Submit POST `/api/items`. 3. API validates input, checks group create permission, assigns authenticated creator, saves and audits. | Missing/invalid data: 422. Missing/invalid token: 401. Inaccessible group: 404 or 403 based on check. | Report is saved with the authenticated creator and optional group ID. |
-| UC-03: Manage group membership | Actor is the group owner; member account exists and is not banned | 1. Owner submits member email. 2. API checks owner permission and uniqueness. 3. API adds membership and audits it. 4. Owner may later remove membership. | Non-owner: 403; unknown user: 404; banned/already-member/owner duplicate: 409. This changes group membership only; there is no per-member permission assignment flow. | Membership row is created/removed; item creator IDs and item rows remain unchanged. |
-| UC-04: Denied item edit | Authenticated group member attempts to edit another member's group item | 1. API loads the item. 2. Checks active group and role. 3. Compares creator for member role. 4. Rejects the request. | Non-member/inaccessible item: 404; member editing another member's item: 403; invalid token: 401. | Item remains unchanged. |
-| UC-05: Ban a user | Actor is an authenticated admin; target exists | 1. Admin opens user list. 2. Selects ban. 3. API checks admin permission and self-ban rule. 4. Sets banned status and writes audit event. | Non-admin: 403; missing target: 404; self-ban: 400. Another admin is not specially protected. | Target is banned; subsequent protected requests are rejected. |
-| UC-06: Read/export the audit log | Actor is an authenticated admin | 1. Admin dashboard requests audit logs. 2. API returns the newest paginated records. 3. Admin may request a CSV containing all audit records. | No/invalid token: 401; non-admin: 403. Filters are not available. | Audit events are displayed/exported; no source rows are changed. |
+| ID/use case | Main flow | Alternative/error flow | Postcondition |
+|---|---|---|---|
+| UC-01 Login/refresh | Verify password; create server session; return access/refresh pair; refresh on 401 | Invalid 401; five failures 429; banned 403; invalid refresh 401 | Active or locally cleared session |
+| UC-02 Create item | Validate data; check optional group permission; assign creator; save/audit | Invalid 422; missing/invalid token 401; inaccessible group 404/403 | Item row and audit event exist |
+| UC-03 Manage membership | Owner checks email and uniqueness; add/remove membership and audit | Non-owner 403; unknown 404; duplicate/banned 409 | Membership changes only; item rows remain |
+| UC-04 Denied item edit | Load item; check group role; compare creator for member | Outsider 404; unauthorized member 403 | Item unchanged |
+| UC-05 Ban user | Admin selects target; self-ban check; set banned status/audit | Non-admin 403; missing 404; self-ban 400 | Target rejected on protected requests |
+| UC-06 Audit/export | Admin requests paginated logs or CSV; backend applies admin dependency | Unauthenticated 401; non-admin 403 | Records displayed/exported |
 
-**Use-case diagram (Figure 1).** The following model summarizes the implemented actor interactions; configurable permissions, user-detail, moderation, and admin session revocation are intentionally absent.
+**Use-case diagram (Figure 1)**
 
 ```mermaid
 flowchart LR
-  Visitor --> Browse[Browse public reports]
-  Visitor --> Register[Register or log in]
-  User[Authenticated user] --> Profile[Manage profile and own sessions]
-  User --> Item[Create and manage own reports]
-  Owner[Group owner] --> Group[Manage group settings and members]
-  Owner --> GroupItems[Manage all group reports]
-  Member[Group member] --> ViewGroup[View and create group reports]
-  Member --> OwnGroupItems[Manage own group reports]
-  Admin --> Dashboard[View statistics and manage users]
-  Admin --> Logs[Review and export audit logs]
+  Visitor --> Public[Browse public reports]
+  Visitor --> Account[Register or log in]
+  User[Authenticated user] --> Profile[Manage profile and sessions]
+  User --> OwnItem[Create and manage own reports]
+  Owner[Group owner] --> OwnerGroup[Manage group settings and members]
+  Owner --> OwnerItems[Manage all owned-group reports]
+  Member[Group member] --> MemberView[View and create group reports]
+  Member --> MemberItems[Manage own group reports]
+  Admin --> Stats[View statistics and users]
+  Admin --> Audit[Review/export audit logs]
 ```
 
 ## B6. Acceptance Criteria
@@ -405,160 +419,85 @@ flowchart LR
 
 | ID | Given | When | Then | Verification |
 |---|---|---|---|---|
-| AC-01 | A protected route and no bearer token | A visitor requests the route | API returns 401 | Automated test |
-| AC-02 | A signed token is modified or expired | It is sent to `/api/me` | API returns 401 | Automated test |
-| AC-03 | User A owns an ungrouped item | User B tries to edit/delete it | API returns 403 and item is unchanged | Automated test |
-| AC-04 | A group member does not own another member's item | Member attempts to edit/delete it | API returns 403 | Edit denial covered; delete denial in group case not separately asserted |
-| AC-05 | User is not a member/owner of a private group | User requests its group item | API returns 404 and does not expose the item | Automated test |
-| AC-06 | Five failed login attempts for one email occurred within 15 minutes | The same email attempts another login | API returns 429 | Implemented in source; automated test/evidence pending |
-| AC-07 | A user has been banned | The user makes a protected request or refreshes | API denies the request (403) and does not issue refreshed tokens | Source check; dedicated test pending |
-| AC-08 | Admin A attempts to ban themself | Admin submits ban action | API returns 400 | Source check; automated test pending |
-| AC-09 | Admin A attempts to ban Admin B | Admin submits ban action | **Current code allows it; acceptance criterion is not met** | Requirement gap |
-| AC-10 | Group owner archives a group without confirmation | Owner submits `confirm: false` | API returns 400 and preserves the group | Automated test |
-| AC-11 | A removed member requests the former group's item | Request is made after membership removal | Access is denied and the item row remains | Automated test |
-| AC-12 | User changes their password with an incorrect current password | Password-change request is submitted | API returns 400 and does not change the password | Source check; manual screenshot pending |
+| AC-01 | Protected route, no bearer token | Request is sent | 401 | Automated |
+| AC-02 | Modified or expired access token | `/api/me` is requested | 401 | Automated |
+| AC-03 | Item belongs to another user | Unauthorized update/delete | 403 and unchanged | Automated |
+| AC-04 | Member attempts to edit another member's item | Item update | 403 | Automated |
+| AC-05 | User is outside a private group | Group item is requested | 404; no disclosure | Automated |
+| AC-06 | Five failures for one email in 15 minutes | Another login attempt | 429 | Source implementation; no automated test |
+| AC-07 | User is banned | Protected request or refresh | 403/no refreshed tokens | Source implementation; no dedicated test |
+| AC-08 | Admin attempts self-ban | Ban endpoint | 400 | Source implementation; no dedicated test |
+| AC-09 | Admin attempts to ban another admin | Ban endpoint | Requirement not met; current code permits it | Source finding |
+| AC-10 | Owner archive without confirmation | `confirm:false` | 400; group remains | Automated |
+| AC-11 | Removed member requests former group item | Request after removal | 404 and item row remains | Automated |
+| AC-12 | Password changes with wrong current password | Password endpoint | 400; password unchanged | Source implementation |
 
 ## B7. Traceability Matrix
 
-`T01`-`T10` map to the automated backend tests listed in C11. A dash means no automated test or captured screenshot currently verifies that requirement. Screenshots S1-S21 are all pending capture; the ID is retained here for traceability.
+**Table 15. Requirements to implementation and tests**
 
-**Table 15. Requirement, endpoint/screen, test, and screenshot**
-
-| Requirement | Endpoint or screen | Automated test | Screenshot |
+| Requirement | Source/API | Test | Evidence |
 |---|---|---|---|
-| FR-AUTH-01 | `POST /api/register`; register form | — | S1 |
-| FR-AUTH-02 | `POST /api/login`; `backend/auth.py` | T06 (failed-login audit only) | S1 |
-| FR-AUTH-03 | `backend/auth.py` | Gap; pepper absent | — |
-| FR-AUTH-04 | JWT creation in `backend/auth.py` | T03 | S7 |
-| FR-AUTH-05 | `POST /api/refresh` | T04 | S8 |
-| FR-AUTH-06 | `POST /api/logout` | T05 | S8 |
-| FR-AUTH-07 | `GET /api/sessions`, `DELETE /api/sessions/{session_id}` | T05 | S4 |
-| FR-AUTH-08 | `POST /api/login` | Gap; no rate-limit test | — |
-| FR-AUTH-09 | `GET/PATCH /api/me`, `POST /api/me/password` | — | S3 |
-| FR-AUTH-10 | `get_current_user` in `backend/rbac.py` | T03 | S7 |
-| FR-AUTH-11 | `get_current_user`, `POST /api/refresh` | — | S9 |
-| FR-RBAC-01 | `backend/rbac.py` role/permission maps | T08-T09 | S5 |
-| FR-RBAC-02 | Auth and permission dependencies in `backend/rbac.py` | T03, T08-T09 | S6-S7 |
-| FR-RBAC-03 | `PUT/DELETE /api/items/{item_id}` | T08 | S6 |
-| FR-RBAC-04 | `POST /api/groups` | T09 | S5 |
-| FR-RBAC-05 | `GET /api/items`, group permission checks | T09 | S5 |
-| FR-RBAC-06 | Group item authorization in `backend/rbac.py` | T09 | S6 |
-| FR-RBAC-07 | Group settings/members/items routes | T09-T10 | S5 |
-| FR-RBAC-08 | No permission-assignment endpoint/model | Gap | — |
-| FR-RBAC-09 | `DELETE /api/groups/{group_id}` | T10 | S5 |
-| FR-RBAC-10 | Admin ban/role routes | Gap for protecting other admins; no test | S13 |
-| FR-RBAC-11 | `_get_group_and_role` in `backend/rbac.py` | T09 | S6 |
-| FR-ADM-01 | `GET /api/admin/stats`; Admin Dashboard | — | S10 |
-| FR-ADM-02 | `GET /api/admin/users`; user list | T07 | S11 |
-| FR-ADM-03 | No user-detail route/screen | Gap | S12 unavailable |
-| FR-ADM-04 | Admin ban/unban routes | — | S13 |
-| FR-ADM-05 | `PATCH /api/admin/users/{user_id}/role` | — | S11 |
-| FR-ADM-06 | No admin session-revoke route | Gap | — |
-| FR-ADM-07 | No bulk-action route/UI | Gap | S14 unavailable |
-| FR-ADM-08 | No content/group moderation route/UI | Gap | S14 unavailable |
-| FR-ADM-09 | `GET /api/admin/audit-logs` | T06 (audit export) | S15 |
-| FR-ADM-10 | `GET /api/admin/login-attempts` | T06 (login attempt logged) | S16 partial |
-| FR-ADM-11 | `GET /api/admin/audit-logs/export` | T06 | S17 |
-| FR-ADM-12 | `write_audit_log` and audited routes | T06 (failed-login audit only; other audit actions lack dedicated assertions) | S15 |
-| FR-DOMAIN-01 | `GET /api/items` | T09 | S2 |
-| FR-DOMAIN-02 | `POST /api/items` | T08-T09 | S2 |
-| FR-DOMAIN-03 | `PUT/DELETE /api/items/{item_id}` | T08 | S2, S6 |
-| FR-DOMAIN-04 | Item form image selection | — | S2 |
-| FR-DOMAIN-05 | Item search and Lost/Found filter UI | — | S2 |
-| FR-DOMAIN-06 | Item `group_id` and server-assigned `user_id` | T09 | S5 |
-| FR-DOMAIN-07 | Membership removal and archive behavior | T09-T10 | S5 |
-| FR-DOMAIN-08 | Pydantic request schemas | — | S1/S2 |
-| NFR-01 | `backend/auth.py` configuration | — | S19 |
-| NFR-02 | `POST /api/login` | T06 (failed login record) | S1 |
-| NFR-03 | `backend/auth.py` token lifetime guard | T03 | S7 |
-| NFR-04 | `GET /api/admin/users` pagination | T07 | S11 |
-| NFR-05 | `frontend/src/index.css` responsive breakpoints | — | S2 |
-| NFR-06 | Loading/error states in `frontend/src/App.tsx` | — | S2/S10 |
-| NFR-07 | `ensure_item_group_column` | T02 (SQLite only) | S21 |
-| NFR-08 | `backend/rbac.py`, backend test module | T03-T10 | S21 |
-| NFR-09 | `get_allowed_origins` | T01 | S19/S21 |
+| FR-AUTH-04/05/07/10 | `backend/auth.py`; refresh/logout/session routes | `test_refresh...`, `test_logout...`, `test_missing...` | 10 tests pass |
+| FR-AUTH-11 | `rbac.py` `_authenticate`; `/api/refresh` | No dedicated banned-user test | Source only |
+| FR-RBAC-03/06/11 | `rbac.py`; item/group routes | `test_role_and_item...`; `test_group_roles...` | Tested |
+| FR-RBAC-09 | `DELETE /api/groups/{id}` | `test_archiving...` | Tested |
+| FR-ADM-02 | `GET /api/admin/users` | `test_admin_user_filters...` | Tested |
+| FR-ADM-11/12 | Audit/export routes | `test_failed_login...` | Tested |
+| FR-DOMAIN-01/02/06/07 | Item and group routes | `test_group_roles...` | Tested |
+| NFR-07 | `ensure_item_group_column()` | `test_existing_item_table...` | Tested |
+| NFR-09 | `get_allowed_origins()` | `test_production_cors...` | Tested |
 
 # Part C. Technical Design (TDD)
 
 ## C1. Technology Stack
 
-Versions below are the versions/ranges declared in project manifests, not a claim that every deployed package was independently inspected.
+**Table 16. Technology and responsibility**
 
-**Table 16. Technology stack**
-
-| Component | Technology/version declaration | Reason / use |
+| Layer | Technology | Responsibility |
 |---|---|---|
-| Frontend | React `^19.3.0`, TypeScript `^7.0.2` | Interactive typed browser application |
-| Frontend build | Vite `^8.3.2` | Development server and production build |
-| UI library | No separate component library declared | UI is implemented in the app and CSS |
-| Backend | Python `>=3.10`, FastAPI `[standard]>=0.141.1` | JSON API and dependency-based request handling |
-| Validation | Pydantic (provided through FastAPI; schemas in `backend/schemas.py`) | Validate request and response data |
-| Database | PostgreSQL-compatible connection using `psycopg[binary]>=3.2`; Neon is the production provider identified for this project | Relational persistence |
-| ORM | SQLAlchemy `>=2.0` | Models, relationships, and database queries |
-| Password hashing | `pwdlib[argon2]>=0.4.2`, using `PasswordHash.recommended()` | Hash and verify passwords |
-| JWT | PyJWT `>=2.10.0` | Sign and validate access JWTs |
-| Tests | Python `unittest`, FastAPI `TestClient`, SQLite test database | Isolated backend/API tests |
-| Hosting | Vercel Services | Frontend and API services in the `campus-lost-found-medha` project |
+| Frontend | React 19.3, TypeScript 7, Vite 8 | Routing/views, forms, fetch calls, local token storage |
+| API | FastAPI | HTTP routes, validation, dependency injection, OpenAPI |
+| Database | SQLAlchemy 2 | Models, queries, transactions, startup table creation |
+| Database service | PostgreSQL-compatible via psycopg | Production-compatible persistent storage |
+| Passwords | `pwdlib[argon2]` | Password hashing and verification |
+| JWT | PyJWT | Access token encoding/decoding and claim verification |
+| Deployment | Vercel services | Same-origin `/api/*` rewrite, static frontend |
 
 ## C2. System Architecture
 
-**Figure 2. System architecture (implementation view)**
+**Figure 2. System architecture**
 
 ```mermaid
 flowchart LR
-  Browser[Browser: React app and localStorage]
-  Frontend[Vercel frontend service: Vite build]
-  API[Vercel backend service: FastAPI]
-  DB[(PostgreSQL / Neon)]
-  Audit[(audit_logs and login_attempts tables)]
-  Browser -->|HTTPS page and frontend assets| Frontend
-  Browser -->|HTTPS /api request; Authorization: Bearer access JWT| API
-  Browser -->|HTTPS refresh/logout JSON body; refresh token| API
-  API -->|SQLAlchemy queries and transactions| DB
-  API -->|audited event inserts| Audit
+  Browser[React browser app] -->|HTTPS JSON| Rewrite[/api/* Vercel rewrite/]
+  Rewrite --> FastAPI[FastAPI backend]
+  FastAPI --> SQLAlchemy[SQLAlchemy ORM]
+  SQLAlchemy --> Database[(PostgreSQL-compatible database)]
+  Browser -->|VITE_API_URL optional| FastAPI
 ```
 
-**Request arrows**
-
-1. The browser requests the public Vercel origin and receives the Vite-built React application. Vercel serves the static frontend service.
-2. The browser sends API calls to same-origin `/api/*`; protected calls include an `Authorization: Bearer <access-token>` header. Vercel routes these requests to FastAPI.
-3. Refresh and logout send the refresh token in a JSON request body. The frontend stores access and refresh tokens in `localStorage`; **there is no refresh cookie in the implementation**.
-4. FastAPI uses SQLAlchemy to read or update PostgreSQL records. Group/item authorization is checked before the protected change is committed.
-5. The backend writes audit and login-attempt rows to the same database. The audit log is not a separate service.
+The frontend stores access token, refresh token, and session ID in `localStorage`. `authenticatedFetch()` attaches the access token, retries once after a 401 using the refresh endpoint, and clears local state if refresh fails.
 
 ## C3. Backend and Frontend Structure
 
-**Backend tree (two levels)**
+**Backend**
 
-```text
-backend/
-  main.py                 # FastAPI app, routes, CORS, startup schema helper
-  models.py               # SQLAlchemy entities and relationships
-  schemas.py              # Pydantic request/response validation
-  auth.py                 # password hash, JWT, refresh-token helpers
-  rbac.py                 # reusable auth, system-role, group and item checks
-  database.py             # SQLAlchemy engine/session and DB dependency
-  requirements.txt        # backend dependencies
-  .env.example            # safe variable-name/example template
-  tests/
-    test_sessions.py      # isolated backend/API tests
-```
+- `backend/main.py`: application startup, API routes, audit logging, item/group/admin operations.
+- `backend/auth.py`: password hashing, refresh-token generation, JWT creation/decoding.
+- `backend/rbac.py`: authentication dependencies, role permissions, and group/item authorization.
+- `backend/models.py`: SQLAlchemy entities.
+- `backend/schemas.py`: Pydantic request/response schemas.
+- `backend/database.py`: engine and database session setup.
+- `backend/tests/test_sessions.py`: 10 in-memory SQLite tests.
 
-**Frontend tree (two levels)**
+**Frontend**
 
-```text
-frontend/
-  index.html
-  package.json
-  tsconfig.json
-  .env.example
-  src/
-    App.tsx                # application screens, state, API calls and handlers
-    main.tsx               # React entry point
-    index.css              # application and responsive styling
-```
-
-The current frontend keeps most screens and request logic in `App.tsx`; it does not have separate page/component/service directories, a shared API client module, an authentication context, React Router route guards, or a repository layer. Frontend role checks control visibility only; the backend performs authorization. The backend routes are currently colocated in `main.py`, while the RBAC helpers are centralized in `rbac.py`.
+- `frontend/src/App.tsx`: application state, API calls, account, items, groups, sessions, and admin dashboard.
+- `frontend/src/index.css`: layouts and responsive/focus styling.
+- `frontend/vite.config.ts`: development proxy.
+- `frontend/package.json`: React/Vite dependencies and build script.
+- `vercel.json`: Vercel service roots and API/frontend rewrites.
 
 ## C4. Data Model
 
@@ -566,385 +505,294 @@ The current frontend keeps most screens and request logic in `App.tsx`; it does 
 
 ```mermaid
 erDiagram
-  USERS ||--o{ ITEMS : creates
-  USERS ||--o{ ITEM_GROUPS : owns
-  USERS ||--o{ GROUP_MEMBERSHIPS : joins
-  ITEM_GROUPS ||--o{ GROUP_MEMBERSHIPS : includes
-  ITEM_GROUPS ||--o{ ITEMS : shares
-  USERS ||--o{ USER_SESSIONS : has
-  USERS ||--o{ LOGIN_ATTEMPTS : may_have
-  USERS ||--o{ AUDIT_LOGS : acts
+  USER ||--o{ ITEM : owns
+  USER ||--o{ USER_SESSION : has
+  USER ||--o{ LOGIN_ATTEMPT : generates
+  USER ||--o{ AUDIT_LOG : actor
+  USER ||--o{ ITEM_GROUP : owns
+  USER ||--o{ GROUP_MEMBERSHIP : joins
+  ITEM_GROUP ||--o{ GROUP_MEMBERSHIP : contains
+  ITEM_GROUP ||--o{ ITEM : contains
+
+  USER {
+    int id PK
+    string name
+    string email UK
+    string password_hash
+    string role
+    boolean is_banned
+  }
+  ITEM {
+    int id PK
+    string item_name
+    string item_type
+    string location
+    string date
+    text description
+    text image
+    int user_id FK
+    int group_id FK
+    datetime created_at
+  }
+  ITEM_GROUP {
+    int id PK
+    string name
+    text description
+    int owner_id FK
+    datetime archived_at
+  }
+  USER_SESSION {
+    int id PK
+    int user_id FK
+    string refresh_token_hash UK
+    string access_token_jti
+    datetime expires_at
+  }
+  AUDIT_LOG {
+    int id PK
+    int actor_id FK
+    string action
+    string target_type
+    int target_id
+  }
 ```
 
-Column types below follow the SQLAlchemy model declarations. Default/nullability behavior should be confirmed against the deployed database before relying on database-level constraints.
-
-**Table 17. `users`**
-
-| Column | Type | Key/constraint/index |
-|---|---|---|
-| `id` | Integer | Primary key; indexed |
-| `name` | String(100) | Non-null |
-| `email` | String(255) | Non-null, unique, indexed |
-| `password_hash` | String(255) | Non-null |
-| `role` | String(20) | Non-null; application default `user` |
-| `is_banned` | Boolean | Non-null; application default false |
-| `created_at` | DateTime with timezone | Application timestamp default |
-
-**Table 18. `items`**
-
-| Column | Type | Key/constraint/index |
-|---|---|---|
-| `id` | Integer | Primary key; indexed |
-| `item_name` | String(150) | Non-null |
-| `item_type` | String(20) | Non-null (`Lost` or `Found` in UI) |
-| `location` | String(255) | Non-null |
-| `date` | String(50) | Non-null |
-| `description` | Text | Non-null |
-| `contact` | String(50) | Non-null |
-| `email` | String(255) | Non-null |
-| `image` | Text | Nullable; frontend sends a base64 data URL |
-| `user_id` | Integer | Non-null foreign key to `users.id`; original creator |
-| `group_id` | Integer | Nullable foreign key to `item_groups.id`; indexed |
-| `created_at` | DateTime with timezone | Application timestamp default |
-
-**Table 19. `item_groups`**
-
-| Column | Type | Key/constraint/index |
-|---|---|---|
-| `id` | Integer | Primary key; indexed |
-| `name` | String(100) | Non-null |
-| `description` | Text | Non-null; application default empty string |
-| `owner_id` | Integer | Non-null foreign key to `users.id`; indexed |
-| `created_at` | DateTime with timezone | Non-null; application timestamp default |
-| `archived_at` | DateTime with timezone | Nullable; set on archive |
-
-**Table 20. `group_memberships`**
-
-| Column | Type | Key/constraint/index |
-|---|---|---|
-| `id` | Integer | Primary key; indexed |
-| `group_id` | Integer | Non-null foreign key to `item_groups.id`; indexed |
-| `user_id` | Integer | Non-null foreign key to `users.id`; indexed |
-| `created_at` | DateTime with timezone | Non-null; application timestamp default |
-| Table constraint | — | Unique constraint on `(group_id, user_id)` |
-
-Membership rows do not contain configurable permission values; the RBAC module derives fixed owner/member permissions.
-
-**Table 21. `user_sessions`**
-
-| Column | Type | Key/constraint/index |
-|---|---|---|
-| `id` | Integer | Primary key; indexed |
-| `user_id` | Integer | Non-null foreign key to `users.id`; indexed |
-| `refresh_token_hash` | String(64) | Non-null, unique, indexed |
-| `access_token_jti` | String(64) | Non-null |
-| `ip_address` | String(100) | Nullable |
-| `user_agent` | String(500) | Nullable |
-| `created_at` | DateTime with timezone | Non-null; application timestamp default |
-| `expires_at` | DateTime with timezone | Non-null |
-| `revoked_at` | DateTime with timezone | Nullable |
-
-**Table 22. `login_attempts`**
-
-| Column | Type | Key/constraint/index |
-|---|---|---|
-| `id` | Integer | Primary key; indexed |
-| `user_id` | Integer | Nullable foreign key to `users.id` |
-| `email` | String(255) | Non-null, indexed |
-| `success` | Boolean | Non-null; default false |
-| `ip_address` | String(100) | Nullable |
-| `created_at` | DateTime with timezone | Application timestamp default |
-
-**Table 23. `audit_logs`**
-
-| Column | Type | Key/constraint/index |
-|---|---|---|
-| `id` | Integer | Primary key; indexed |
-| `actor_id` | Integer | Nullable foreign key to `users.id` |
-| `action` | String(100) | Non-null |
-| `target_type` | String(50) | Nullable |
-| `target_id` | Integer | Nullable |
-| `details` | Text | Nullable |
-| `created_at` | DateTime with timezone | Application timestamp default |
-
-**Relationships and schema updates**
-
-- A user has items and owned groups, and may have group memberships and sessions.
-- An item always retains its `user_id`; it may have a nullable `group_id`.
-- Removing a membership does not delete the user's items. Archiving a group sets `archived_at`; it does not delete the group or item rows.
-- Startup calls SQLAlchemy `create_all()` for missing tables and then applies a narrow additive update for nullable `items.group_id` plus an index.
-- `create_all()` does not update arbitrary existing table schemas. The helper is covered by a SQLite test that preserves an existing item row. No Alembic migration history was found, and a production Neon schema migration was **not separately inspected or verified**.
+Database persistence is implemented. The production database contents and migrations were not inspected.
 
 ## C5. API Design
 
-The application has no versioned `/api/v1` prefix; route paths use `/api/...`. FastAPI's standard validation/error shape is generally `{"detail": ...}`. Framework validation failures use HTTP 422. Protected dependencies return 401 for missing/invalid authentication and 403 for denied actions; some inaccessible group/item lookups intentionally return 404.
+**Table 17. API routes**
 
-**Table 24. API endpoint list**
-
-| Method and path | Authentication / permission | Request data | Success | Notable errors |
-|---|---|---|---|---|
-| `GET /api/health` | Public | None | 200 | — |
-| `GET /api/db-health` | Public | None | 200 | Returns a disconnected status on DB exception |
-| `GET /api/hello` | Public | Optional `name` query | 200 | — |
-| `POST /api/register` | Public | name, email, password | 201 | 409 duplicate; 422 invalid |
-| `POST /api/login` | Public | email, password | 200 | 401 invalid credentials; 403 banned; 429 rate limited |
-| `POST /api/refresh` | Public bearer not required; refresh token body | `refresh_token` | 200 | 401 invalid/expired/reused; 403 banned/unauthorized |
-| `POST /api/logout` | Refresh token body | `refresh_token` | 200 | Invalid/unknown token still returns logged-out message |
-| `GET /api/sessions` | Authenticated user | None | 200 | 401 |
-| `DELETE /api/sessions/{session_id}` | Authenticated owner of session | None | 200 | 401; 404 not own/not found |
-| `GET /api/me` | Authenticated user | None | 200 | 401; 403 banned |
-| `PATCH /api/me` | Authenticated user | Optional name/email | 200 | 400 empty; 409 duplicate email; 422 invalid |
-| `POST /api/me/password` | Authenticated user | current/new password | 200 | 400 wrong current password; 422 invalid |
-| `POST /api/groups` | Authenticated user with group-create permission | name, description | 201 | 401; 403 |
-| `GET /api/groups` | Authenticated user | None | 200 | 401 |
-| `GET /api/groups/{group_id}` | Owner/member | None | 200 | 401; 404 inaccessible/not found |
-| `PATCH /api/groups/{group_id}` | Owner | name and/or description | 200 | 400 empty; 403; 404; 422 |
-| `DELETE /api/groups/{group_id}` | Owner | `confirm` boolean body | 200 archive message | 400 unconfirmed; 403; 404 |
-| `GET /api/groups/{group_id}/members` | Owner with membership-management permission | None | 200 | 401; 403; 404 |
-| `POST /api/groups/{group_id}/members` | Owner | member email | 201 | 403; 404 user/group; 409 banned/duplicate |
-| `DELETE /api/groups/{group_id}/members/{user_id}` | Owner | None | 200 | 403; 404 |
-| `POST /api/items` | Authenticated user; group create permission if grouped | Item fields, optional image/group ID | 201 | 401; 403; 404; 422 |
-| `GET /api/items` | Optional authentication | None | 200 | Anonymous sees ungrouped items; signed-in user sees public plus accessible group items |
-| `GET /api/items/{item_id}` | Optional authentication; membership for group item | None | 200 | 404 missing/inaccessible; 401/403 if auth/permission check fails |
-| `PUT /api/items/{item_id}` | Authenticated creator; group owner may manage group items | Editable item fields | 200 | 401; 403; 404; 422 |
-| `DELETE /api/items/{item_id}` | Authenticated creator; group owner may manage group items | None | 200 | 401; 403; 404 |
-| `GET /api/admin/stats` | Admin | None | 200 | 401; 403 |
-| `GET /api/admin/users` | Admin | search, role, banned, skip, limit | 200 | 401; 403; 400 invalid pagination |
-| `PATCH /api/admin/users/{user_id}/ban` | Admin | No reason body | 200 | 401; 403; 400 self-ban; 404 |
-| `PATCH /api/admin/users/{user_id}/unban` | Admin | None | 200 | 401; 403; 404 |
-| `PATCH /api/admin/users/{user_id}/role` | Admin | role `user` or `admin` | 200 | 401; 403; 400 invalid role/self-demotion; 404 |
-| `GET /api/admin/login-attempts` | Admin | skip, limit | 200 | 401; 403; 400 invalid pagination |
-| `GET /api/admin/audit-logs` | Admin | skip, limit | 200 | 401; 403; 400 invalid pagination |
-| `GET /api/admin/audit-logs/export` | Admin | None | 200 CSV | 401; 403 |
+| Route | Authentication | Main result |
+|---|---|---|
+| `POST /api/register` | Public | 201 user |
+| `POST /api/login` | Public | 200 access/refresh/session pair |
+| `POST /api/refresh` | Refresh token body | 200 rotated pair |
+| `POST /api/logout` | Refresh token body | 200; server session revoked |
+| `GET /api/sessions` | Current user | Own sessions |
+| `DELETE /api/sessions/{id}` | Session owner | 200 or 404 |
+| `GET/PATCH /api/me` | Current user | Profile read/update |
+| `POST /api/me/password` | Current user | 400 on wrong password; 200 on success |
+| `POST/GET/PATCH/DELETE /api/groups` | User/owner/member rules | Group lifecycle |
+| `GET/POST/DELETE /api/groups/{id}/members` | Owner for mutation; owner/member for reading | Membership lifecycle |
+| `GET/POST/PUT/DELETE /api/items` | Optional/public read; protected mutation | Item CRUD |
+| `GET /api/admin/stats` | Admin | Platform totals |
+| `GET/PATCH /api/admin/users` | Admin | User list/role/ban/unban |
+| `GET /api/admin/login-attempts` | Admin | Bounded-paged records |
+| `GET /api/admin/audit-logs` | Admin | Bounded-paged records |
+| `GET /api/admin/audit-logs/export` | Admin | CSV download |
 
 ## C6. JWT Authentication Design
 
-**Figure 4. Session sequence**
+**Figure 4. JWT and session sequence**
 
 ```mermaid
 sequenceDiagram
   participant B as Browser
-  participant A as FastAPI
+  participant A as API
   participant D as Database
-  B->>A: POST /api/login (email/password)
-  A->>D: Verify password; create session with refresh-token hash
-  A-->>B: access JWT + refresh token + session_id (JSON)
-  B->>A: Protected request with Authorization: Bearer access JWT
-  A->>D: Validate user, session, expiry, revocation and jti
-  A-->>B: Protected response
-  B->>A: POST /api/refresh (refresh token JSON) after 401
-  A->>D: Lock session; validate old hash; rotate token/jti
-  A-->>B: New access JWT + refresh token
-  B->>A: POST /api/logout (refresh token JSON)
-  A->>D: Set revoked_at
+
+  B->>A: Email/password
+  A->>D: Verify hash and create session
+  A-->>B: Access JWT + opaque refresh token + session ID
+  B->>A: Bearer access JWT
+  A->>D: Verify session, JTI, expiry, ban status
+  A-->>B: Protected response or 401/403
+  B->>A: Rotating refresh token
+  A->>D: Verify hash and ban/session state
+  A-->>B: New access JWT and refresh token
 ```
 
-**Table 25. Token claims**
-
-| Claim | Meaning |
-|---|---|
-| `sub` | User ID as a string |
-| `role` | System role at token creation |
-| `sid` | Server-side session ID |
-| `jti` | Current access-token ID, compared to the session row |
-| `iat` | Issue time |
-| `exp` | Expiration time |
-
-- **Signing:** PyJWT using the configured `JWT_ALGORITHM` (default `HS256`) and `JWT_SECRET_KEY`. Startup rejects a missing secret or one shorter than 32 characters.
-- **Lifetime:** access token defaults to 15 minutes; configured values must be 1-15 minutes. Refresh session defaults to 7 days and must be positive. Short access-token lifetime limits the time available to use a stolen bearer token, while refresh supports continued sessions without frequent password entry; the exact rationale for the selected numeric defaults was not recorded in the source.
-- **Storage:** frontend stores access token, refresh token, and session ID in `localStorage`. This makes tokens accessible to JavaScript and increases impact of XSS. Refresh is a JSON request, not a cookie; there is no HttpOnly-cookie protection. Explicit Authorization headers reduce cookie-based CSRF exposure, but no dedicated anti-CSRF control is documented.
-- **Refresh-token persistence:** server stores SHA-256 hash, rotates it while locking the session row, and changes access-token JTI. Reuse of the old refresh token returns 401.
-- **Protected request checks:** verify JWT signature/algorithm, required claims and expiry; parse user/session IDs; ensure active session, matching user, current JTI, non-revoked and non-expired session; load user and reject missing/banned users.
-- **Frontend 401 behavior:** `authenticatedFetch` attempts one refresh and retries the request once. If refresh fails, it clears local session state. The browser then has to log in again.
-- **Password changes:** password update verifies the current password and replaces the stored hash. Existing sessions are not explicitly revoked by this endpoint.
+Only refresh-token hashes are stored. Access tokens contain `sub`, `role`, `sid`, `jti`, `iat`, and `exp`. Logout and individual revocation set `revoked_at`; refresh updates the stored hash, JTI, and expiry. A role claim is not the sole authorization source: database user role and session state are checked.
 
 ## C7. RBAC Design
 
 **Figure 5. Authorization flow**
 
 ```mermaid
-flowchart LR
-  Request --> Token[Validate bearer JWT]
-  Token --> User[Load current user and active session]
-  User --> Role[Check system permission]
-  Role --> Resource[Load requested item or group]
-  Resource --> Group[Check group membership and contextual role]
-  Group --> Owner[Check creator ownership when member edits/deletes]
-  Owner --> Handler[Run route operation and write audit event]
+flowchart TD
+  Request[Incoming request] --> Bearer{Bearer and session valid?}
+  Bearer -->|No| R401[401 Unauthorized]
+  Bearer -->|Yes| Banned{User banned?}
+  Banned -->|Yes| R403[403 Forbidden]
+  Banned -->|No| Operation{Operation type?}
+  Operation -->|Admin| AdminPerm{admin:access?}
+  Operation -->|Ungrouped item| Owner{Owner or admin?}
+  Operation -->|Group| GroupRole{Owner or member?}
+  AdminPerm -->|No| R403
+  Owner -->|No| R403
+  GroupRole -->|No| R404[R404 hide private group]
+  AdminPerm -->|Yes| Allow[Allow]
+  Owner -->|Yes| Allow
+  GroupRole -->|Permission in role| Allow
+  GroupRole -->|Permission absent| R403
 ```
 
-Named permission constants include `admin:access`, `item:create`, `item:update`, `item:delete`, `group:create`, `group:item:view`, `group:item:create`, `group:item:edit-own`, `group:item:delete-own`, `group:item:edit-any`, `group:item:delete-any`, `group:manage-settings`, and `group:manage-members`. System roles are `user` and `admin`; group roles are `owner` and `member`.
-
-The reusable permission dependency in `backend/rbac.py` follows this pattern:
-
-```python
-def require_permission(permission, detail="Permission denied"):
-    def permission_dependency(
-        current_user: User = Depends(get_current_user)
-    ) -> User:
-        if not has_permission(current_user, permission):
-            raise HTTPException(
-                status_code=status.HTTP_403_FORBIDDEN,
-                detail=detail
-            )
-        return current_user
-    return permission_dependency
-```
-
-Group routes use `require_group_permission`; `require_group_item_permission` selects owner/member edit/delete permissions and compares `item.user_id` with the current user for members. Ungrouped item routes load the item by ID and then apply owner/admin authorization; the ownership decision is not expressed as an owner-ID filter in the initial item query. Group item list queries do restrict results by accessible group IDs. A new system permission would be added to the constants/map and applied through the existing dependency/helper; a new group permission would require updating the group role map and every relevant route/test. Banned users are rejected by authentication. Admins have no group-membership bypass. Self-ban/self-demotion are blocked; cross-admin ban protection is missing.
+Ungrouped public-item reads are anonymous; mutations require authentication and ownership/admin permission. Private group reads/mutations require active owner/member status and the appropriate named permission.
 
 ## C8. Admin Dashboard Design
 
-The UI is a single Admin Dashboard view in `frontend/src/App.tsx`, not a set of separate admin pages.
+The UI loads statistics, users, login attempts, and audit logs in a single admin refresh. User search and role/banned-status controls call `/api/admin/users`; pages contain 20 records. Login attempts and audit logs use the bounded `skip` and `limit` parameters. CSV export builds `audit_logs.csv` in the browser from the all-record API response.
 
-**Table 26. Admin page, endpoints, filters, actions, and audit events**
-
-| Screen/section | Endpoints | Filters/pagination | Actions | Audit events / gaps |
-|---|---|---|---|---|
-| Overview statistics | `GET /api/admin/stats` | None | Refresh dashboard | Read-only; no view event |
-| User management | `GET /api/admin/users`; `PATCH /api/admin/users/{id}/role`; ban/unban routes | Name/email search, role, banned status; pages of 20; API max limit 100 | Role change, ban, unban | Role and ban changes write audit events; no ban reason, bulk action, or user-detail view |
-| Login attempts | `GET /api/admin/login-attempts` | API pagination only; UI displays a fetched page without filters | Review login success/failure, email, IP and time | Login outcomes are recorded; no IP/account grouping or dedicated security view |
-| Audit logs | `GET /api/admin/audit-logs` | API pagination only; no action/date/actor filter | Review records | Logs include actions from audited routes |
-| CSV export | `GET /api/admin/audit-logs/export` | No filters; exports all records | Download `audit_logs.csv` | No filtered export or affected/skipped counts |
-| User detail, session administration, content/group moderation | No corresponding endpoints/screens | Not available | Not available | **Requirements not implemented** |
+Not implemented: user-detail view, admin cross-user session revocation, bulk actions, moderation, audit filters, and grouped security analytics.
 
 ## C9. Security Design and Threats
 
-**Table 27. Threat, defense, and location**
+**Table 18. Security controls and limitations**
 
-| Threat | Current defense | Location / limitation |
+| Risk | Control | Limitation/evidence |
 |---|---|---|
-| Password database leak | Password hashes produced by `PasswordHash.recommended()`; no plaintext password storage | `backend/auth.py`; no separate pepper |
-| Stolen access token | Short expiry, signature verification, session JTI and revocation checks | `backend/auth.py`, `backend/rbac.py`; a usable token remains a bearer credential until rejected/expired |
-| Stolen refresh token | Only hash stored server-side; token rotates and old token is rejected | `backend/main.py`; browser `localStorage` increases exposure to script compromise |
-| Brute-force login | Failed attempts stored; five failures for same email within 15 minutes return 429 | `backend/main.py`; no dedicated test, no per-IP counter, no adaptive challenge |
-| Privilege escalation | Server-side role dependencies; request schemas do not accept item creator IDs; item creator is set from current user | `backend/rbac.py`, `backend/main.py`, `backend/schemas.py`; one admin can currently ban another admin |
-| Access to another user's item | Item ownership and group membership/role checks; list filtering for private group items | `backend/rbac.py`; some item authorization occurs after loading by item ID |
-| Cross-site scripting | React escapes rendered text by default; image input limited to image MIME type and 1 MB in UI | `frontend/src/App.tsx`; tokens in `localStorage` make any successful script injection more consequential; no separate CSP evidence |
-| Cross-site request forgery | API uses explicit bearer Authorization and refresh token in JSON rather than ambient cookie authentication | `frontend/src/App.tsx`; no HttpOnly refresh cookie and no dedicated CSRF token |
-| CORS misuse | Configured allowed origins; production removes localhost origins | `backend/main.py`, CORS test; production response headers not captured here |
-| Secrets committed to repository | Example files use placeholders; production secrets should remain environment variables | `.env.example` files; report does not expose secret values; repository-wide secret scan not performed |
-| SQL injection | SQLAlchemy query expressions and fixed migration SQL statements | `backend/main.py`, `backend/models.py`; no user-built SQL query strings identified in the inspected routes |
-| Over-posting | Pydantic schemas constrain accepted fields; `user_id` is assigned server-side; profile/role updates accept specific fields | `backend/schemas.py`, `backend/main.py`; validation is not exhaustively tested |
-| Unauthorized group access | Active group lookup and owner/membership checks; outsiders receive not-found/forbidden outcomes | `backend/rbac.py`; covered by group API test |
+| Weak passwords | Minimum 8 characters and Argon2 hashing | No pepper |
+| Invalid JWT | Signed JWT using the configured algorithm (HS256 by default), with required claims and expiry | Access lifetime 1-15 minutes |
+| Stolen refresh token | Hash at rest and rotating/revocable sessions | Token also stored in `localStorage`; HttpOnly cookie absent |
+| Session reuse | JTI and session record must match | Rotation rejects the old refresh token |
+| Banned account | Authentication and refresh checks reject banned users | Dedicated test and live screenshot unavailable |
+| Brute force | Five failures per email within 15 minutes return 429 | Source-based only; no IP-based limit |
+| Unauthorized item/group access | Backend dependencies and owner/group checks | Frontend restrictions are not trusted alone |
+| CORS misuse | Configured origins; production excludes localhost | Unit-tested; live CORS screenshot unavailable |
+| Secret exposure | Secrets in environment variables | Example environment files contain example variable names only; no repository-wide secret scan |
 
 ## C10. Deployment on Vercel
 
-The project uses one Vercel project, `campus-lost-found-medha`, with two services declared in the repository's root `vercel.json`: `backend` (FastAPI, root `backend`, entrypoint `main:app`) and `frontend` (Vite, root `frontend`). Rewrites route `/api/*` to the backend and all other paths to the frontend. The frontend uses same-origin `/api` by default; `VITE_API_URL` is optional.
-
-**Current production status, from the latest recorded verification:** production deployment Ready at commit `9c8f6dc`; public frontend URL `https://campus-lost-found-medha.vercel.app`; `/api/health` and `/api/items` returned HTTP 200; the frontend was observed requesting `/api/items`; public access was not blocked by SSO. This is deployment verification, not proof that every user flow or production database migration was tested.
-
-**Table 28. Environment variable names (values intentionally omitted)**
-
-| Variable | Purpose | Notes |
-|---|---|---|
-| `DATABASE_URL` | PostgreSQL connection string | Backend; Neon connection value must remain secret |
-| `JWT_SECRET_KEY` | JWT signing secret | Backend; minimum 32 characters |
-| `JWT_ALGORITHM` | JWT signing algorithm | Defaults to `HS256` |
-| `ACCESS_TOKEN_EXPIRE_MINUTES` | Access JWT lifetime | Defaults to 15; accepted range 1-15 |
-| `REFRESH_TOKEN_EXPIRE_DAYS` | Refresh-session lifetime | Defaults to 7; must be positive |
-| `APP_ENV` | Environment mode | Set to `production` for production behavior |
-| `FRONTEND_ORIGIN` | Allowed browser origin(s) for CORS | Comma-separated if cross-origin; not needed for same-origin routing |
-| `VITE_API_URL` | Optional frontend API base URL | Blank for same-origin `/api` |
-
-**Figure 6. Deployment layout**
+**Figure 6. Vercel service layout**
 
 ```mermaid
-flowchart TB
-  Internet[Public browser]
-  Vercel[Vercel project: campus-lost-found-medha]
-  FE[Frontend service: frontend, Vite]
-  BE[Backend service: backend, FastAPI]
-  DB[(PostgreSQL / Neon)]
-  Internet --> Vercel
-  Vercel -->|non /api paths| FE
-  Vercel -->|/api/*| BE
-  BE --> DB
+flowchart LR
+  Domain[campus-lost-found-medha.vercel.app] --> Frontend[Vite frontend service]
+  Domain -->|/api/*| Backend[FastAPI backend service]
+  Backend --> Env[Environment variables]
+  Backend --> DB[(Configured database)]
 ```
 
-To redeploy, push the intended commit to the configured production branch or deploy the repository using the authenticated Vercel project workflow, then confirm the deployment commit and Ready state, check the stable public URL and API routes, and test browser API requests. Do not copy secret values into source control, screenshots, or this report.
+`vercel.json` declares separate `backend` and `frontend` services and rewrites `/api/(.*)` to FastAPI. The frontend uses same-origin `/api/*` calls when `VITE_API_URL` is blank. Direct checks on 1 December 2026 returned 200 for `/`, `/api/health`, and `/api/items`; `/docs` returned 404. Production deployment status and environment values cannot be independently inferred beyond these HTTP responses.
 
 ## C11. Testing
 
-The backend tests use `unittest`, FastAPI `TestClient`, and a fresh in-memory SQLite database per test. The tests do not connect to production Neon. Frontend validation is a production build; there is no frontend automated test suite declared in `frontend/package.json`.
+The backend suite was executed on 1 December 2026 with the repository virtual environment:
 
-**Commands**
-
-```powershell
-cd backend
-python -m unittest discover -s tests -v
-
-cd ..\frontend
-npm run build
+```text
+Ran 10 tests in 4.739s
+OK
 ```
 
-**Table 29. Automated tests and results**
+**Table 19. Automated test inventory**
 
-| Test ID / test | Requirement covered | Recorded result |
-|---|---|---|
-| T01 `test_production_cors_excludes_local_origins` | NFR-09 | Pass in the previously recorded 10-test run |
-| T02 `test_existing_item_table_migration_preserves_rows` | NFR-07 | Pass in the previously recorded 10-test run; SQLite only |
-| T03 `test_missing_invalid_and_expired_access_tokens_return_401` | FR-AUTH-04, FR-AUTH-10 | Pass |
-| T04 `test_refresh_rotates_tokens_and_invalidates_previous_access` | FR-AUTH-05 | Pass |
-| T05 `test_logout_and_session_revocation_invalidate_access` | FR-AUTH-06, FR-AUTH-07 | Pass |
-| T06 `test_failed_login_is_included_in_admin_audit_csv` | FR-AUTH-02, FR-ADM-09, FR-ADM-11, FR-ADM-12 | Pass |
-| T07 `test_admin_user_filters_and_pagination` | FR-ADM-02, NFR-04 | Pass |
-| T08 `test_role_and_item_ownership_permissions` | FR-RBAC-02, FR-RBAC-03, FR-ADM-01 | Pass |
-| T09 `test_group_roles_visibility_membership_and_item_preservation` | FR-RBAC-05-FR-RBAC-07, FR-RBAC-11, FR-DOMAIN-06-FR-DOMAIN-07 | Pass |
-| T10 `test_archiving_group_requires_confirmation_and_preserves_items` | FR-RBAC-09, FR-DOMAIN-07 | Pass |
-| Backend test suite | Above ten backend tests | Previously recorded as 10 passed; not rerun for this documentation-only change |
-| Frontend production build | TypeScript/Vite production compile | Previously recorded as passed; not rerun for this documentation-only change |
-| Live deployment checks | Production URL, `/api/health`, `/api/items`, frontend request | Previously recorded Ready/HTTP 200 at commit `9c8f6dc` |
+| Test | Behavior |
+|---|---|
+| `test_production_cors_excludes_local_origins` | Production CORS filtering |
+| `test_existing_item_table_migration_preserves_rows` | Nullable migration compatibility |
+| `test_missing_invalid_and_expired_access_tokens_return_401` | Access-token rejection |
+| `test_refresh_rotates_tokens_and_invalidates_previous_access` | Refresh rotation/reuse rejection |
+| `test_logout_and_session_revocation_invalidate_access` | Logout/revoke invalidation |
+| `test_failed_login_is_included_in_admin_audit_csv` | Failed login and CSV export |
+| `test_admin_user_filters_and_pagination` | Admin user search/filter/pagination |
+| `test_role_and_item_ownership_permissions` | Role and ungrouped item boundaries |
+| `test_group_roles_visibility_membership_and_item_preservation` | Group visibility, permissions, removal |
+| `test_archiving_group_requires_confirmation_and_preserves_items` | Archive confirmation and row preservation |
 
-**Known test omissions:** no automated test currently covers the five-failure/15-minute 429 threshold, a banned user's next protected request, self-ban/self-demotion or banning another admin, password/profile validation, configurable permissions (not implemented), or a production database migration. Do not interpret the passing suite as coverage of these omissions.
+The frontend production build was executed successfully:
+
+```text
+tsc && vite build
+✓ built in 296ms
+```
+
+No dedicated test was found for rate limiting, banned-user rejection, self-ban, password mismatch, or several gaps. No browser automation or browser-console capture was executed as part of this report revision.
 
 # Part D. Evidence: Screenshots of the Running Application
 
-All required screenshots below must be captured on the deployed Vercel URL with the address bar visible, relevant logged-in identity visible where applicable, and passwords/tokens masked. No screenshot files were found in the repository during this review; therefore all entries remain pending. The specific feature gaps noted below must be resolved or clearly explained rather than represented by a fabricated screen.
+## D1. Evidence availability
 
-## D1. User Side
+The remote `medha-frontend` branch contains [users_ss.pdf](./users_ss.pdf) (10 pages), [admin_ss.pdf](./admin_ss.pdf) (4 pages), and [Timestamps_and_Notes.pdf](./Timestamps_and_Notes.pdf) (1 page). The notes document a 7-minute-50.767-second source recording and state that the screenshots are 1920×1080 frames. Fourteen corresponding PNGs and a demo recording are present in the local workspace but are untracked there; the PDFs are the versioned evidence. The supplied PDFs do not cover every S1-S21 requirement. Page numbers below refer to the screenshot PDFs, not to this Markdown report.
 
-- **[S1: Pending]** Signup and login page with a validation error, such as a weak password. **Requirements:** FR-AUTH-01, FR-AUTH-02.
-- **[S2: Pending]** Main feature page of a logged-in user, with the record list, search/filter, and report workflow. The current UI lists public ungrouped reports from users generally plus the signed-in user's accessible group items; it does not show only that user's records. Capture the actual behavior and identify this difference from the sample requirement. **Requirements:** FR-DOMAIN-01-FR-DOMAIN-05.
-- **[S3: Pending]** Profile page and change-password form, with wrong current password rejected. **Requirements:** FR-AUTH-09.
-- **[S4: Pending]** Sessions list with a revoke action. **Requirements:** FR-AUTH-06, FR-AUTH-07.
-- **[S5: Pending]** Group page showing members and their permissions. Current UI shows membership and fixed owner/member behavior but no individually configurable permissions. **Requirements:** FR-RBAC-05-FR-RBAC-09.
-- **[S6: Pending]** RBAC-denied action showing the app message and HTTP 403 in the browser Network panel. **Requirements:** FR-RBAC-02, FR-RBAC-06.
+## D2. User Side
 
-## D2. Security Behaviour
+### S1: Signup and login — partially available
 
-- **[S7: Pending]** Network panel showing a masked Authorization header and expired access token returning 401. **Requirements:** FR-AUTH-04, FR-AUTH-10.
-- **[S8: Pending / requirement deviation]** Refresh request returning a new access token. The sample asks for an HttpOnly cookie; this implementation returns the rotated refresh token in JSON and stores it in `localStorage`, so an HttpOnly-cookie screenshot cannot truthfully be supplied. **Requirement:** FR-AUTH-05.
-- **[S9: Pending]** Banned user rejected on the next request. The source enforces this, but dedicated automated/live evidence is not available in this report. **Requirement:** FR-AUTH-08, FR-AUTH-11.
+`users_ss.pdf` p. 7 shows the login page, and p. 8 shows the successful-login popup. The timestamp notes place these frames at 00:02:17 and 00:02:40 respectively. The login page includes a Register control, but no completed registration or validation-error submission is shown.
 
-## D3. Admin Dashboard
+### S2: Item browsing and report workflow — available
 
-- **[S10: Pending]** Overview statistics using real demo data. **Requirement:** FR-ADM-01.
-- **[S11: Pending]** Users list with search, filters, and pagination. **Requirements:** FR-ADM-02, FR-ADM-05.
-- **[S12: Not available]** User detail with sessions and recent activity. The required user-detail screen/endpoint is not implemented. **Requirement:** FR-ADM-03.
-- **[S13: Pending / partial]** Ban dialog with reason and banned state afterward. Current ban API has no reason field; do not imply a reason is recorded. **Requirements:** FR-ADM-04, FR-RBAC-10.
-- **[S14: Not available]** Records/groups moderation list with filters and a bulk action. The moderation and bulk-action features are not implemented. **Requirements:** FR-ADM-07, FR-ADM-08.
-- **[S15: Pending / partial]** Activity log with filters and events caused by demo actions. Current audit view is paginated but has no filters. **Requirements:** FR-ADM-09, FR-ADM-12.
-- **[S16: Pending / partial]** Security view with failed logins by IP and account. Current login attempts show email/IP but are not grouped or filterable. **Requirement:** FR-ADM-10.
-- **[S17: Pending]** CSV export downloaded and opened. **Requirement:** FR-ADM-11.
+`users_ss.pdf` p. 4 (00:03:25) shows the recent lost/found list, search field, Lost/Found selector, and item details. Pages 1 (00:03:30) and 10 (00:04:00) show the report form fields, group selector, image upload, and submit control.
 
-## D4. Deployment
+### S3: Profile and password — partial
 
-- **[S18: Pending]** Vercel frontend project showing production deployment and domain. **Evidence status:** deployment itself was previously verified Ready; screenshot not supplied. **Requirement:** deployment verification.
-- **[S19: Pending]** Vercel API/service configuration showing environment variable names with values hidden. **Requirement:** deployment configuration. Do not capture or expose secret values.
-- **[S20: Pending]** Live API documentation page. The live documentation URL was not verified in the material available for this report. **Requirement:** API documentation link.
+`users_ss.pdf` p. 3 (00:04:38) shows profile information; p. 2 (00:05:04) shows the change-password form. No incorrect-current-password rejection response is captured.
 
-## D5. Tests
+### S4: Sessions — partial
 
-- **[S21: Pending]** Automated test run output showing all tests and their result. The previous recorded run had 10 backend tests passing; a screenshot of that output has not been supplied. **Requirements:** NFR-08 and the test links in Table 16.
+`users_ss.pdf` p. 2 (00:05:04) shows session entries and a Revoke session button. A revocation action and resulting 401/logout effect are not visible.
+
+### S5: Groups — evidence unavailable
+
+The report form contains a Share with group selector (`users_ss.pdf`, p. 10), but no separate group-members view or recording excerpt is available. Source and tests verify owner/member and membership behaviour; no visual record of member roles or individually configurable permissions is present.
+
+## D3. Security Behaviour
+
+### S6/S7/S8/S9 — evidence unavailable or source-only
+
+- S6: item/group/RBAC denial is tested; HTTP 403 UI and Network panel evidence is unavailable.
+- S7: missing/tampered/expired-token behaviour is implemented/tested; a masked Authorization header and expired-token screenshot is unavailable.
+- S8: refresh rotation is implemented/tested and stores tokens in `localStorage`; no HttpOnly-cookie behaviour exists, and no refresh screenshot is available.
+- S9: banned login/protected/refresh rejection is implemented in source; no dedicated test or screenshot is available.
+
+## D4. Admin Dashboard
+
+### S10: Overview statistics — available
+
+`admin_ss.pdf` p. 4 (00:05:33) shows the Admin Dashboard and Platform Statistics cards: 2 total users, 2 total items, 1 administrator, 0 banned users, 1 lost item, and 1 found item in the displayed demo state.
+
+### S11: User management — available/partial
+
+`admin_ss.pdf` p. 3 (00:06:07) shows name/email search, All Roles and All Statuses filters, user cards, role selectors, and Ban User controls. Page 2 shows Previous/Page 1/Next controls; a page transition is not demonstrated.
+
+### S12: User detail — not implemented
+
+No user-detail endpoint or UI exists. S12 cannot be supplied truthfully.
+
+### S13: Ban/unban — partial
+
+Ban User controls are visible in `admin_ss.pdf`, pp. 2-3. There is no reason field or resulting banned-state frame, and the backend stores no ban reason.
+
+### S14: Moderation/bulk actions — not implemented
+
+No moderation or bulk-action implementation or screenshot is present.
+
+### S15: Audit log — available
+
+`admin_ss.pdf` p. 1 (00:06:37) shows audit cards, actions including `USER_LOGIN` and `USER_LOGOUT`, actor/target data, details, timestamps, and an export control. It does not show audit filters or a completed file download.
+
+### S16: Login attempts — partial
+
+`admin_ss.pdf` p. 2 (00:06:27) shows login-attempt cards with email, result, user ID, IP, and time. It is not a grouped or filterable security analytics view.
+
+### S17: CSV export — source/test evidence only
+
+The export endpoint and browser download function are implemented, and the audit CSV test passes. A downloaded/opened file screenshot is unavailable.
+
+## D5. Deployment and Tests
+
+### S18: Live deployment — partial
+
+The timestamp notes identify `users_ss.pdf` p. 5 (00:00:03) as the logged-in homepage and state that its address bar shows `campus-lost-found-medha.vercel.app`. Direct HTTP verification on 1 December 2026 confirmed 200 for `/`, `/api/health`, and `/api/items`. A Vercel deployment-console screenshot is unavailable.
+
+### S19: Environment variables — evidence unavailable
+
+No screenshot or secret values are present. Variable names are documented from repository configuration examples, not from a Vercel console capture.
+
+### S20: API documentation — not available
+
+The direct `/docs` endpoint returned HTTP 404 on 1 December 2026. The FastAPI framework may expose docs when served by the backend directly, but same-origin Vercel documentation was not verified.
+
+### S21: Automated tests — executed, screenshot unavailable
+
+The 10 backend tests passed locally in 4.739 seconds. The frontend build passed. These results are implementation evidence, not a captured screenshot.
 
 # Part E. Project Management and Conclusion
 
 ## E1. How to Run and Test
 
-**Prerequisites:** Python 3.10 or later, Node.js/npm, PostgreSQL or an approved PostgreSQL-compatible database, Git, and a browser. Use a disposable/local database for tests; do not point test commands at production.
-
-**Backend setup (PowerShell)**
+**Backend**
 
 ```powershell
 cd backend
@@ -952,130 +800,106 @@ python -m venv .venv
 .\.venv\Scripts\Activate.ps1
 pip install -r requirements.txt
 Copy-Item .env.example .env
+python -m unittest discover -s tests -v
 ```
 
-Edit the local `backend/.env` with a local database URL and a unique random JWT secret of at least 32 characters. Example variable names only:
+Set `DATABASE_URL`, `JWT_SECRET_KEY`, and optional token lifetime settings in the local environment. `JWT_SECRET_KEY` must contain at least 32 characters.
 
-```dotenv
-DATABASE_URL=postgresql+psycopg://<local-user>:<local-password>@<local-host>:5432/<local-database>
-JWT_SECRET_KEY=<local-random-secret-at-least-32-characters>
-JWT_ALGORITHM=HS256
-ACCESS_TOKEN_EXPIRE_MINUTES=15
-REFRESH_TOKEN_EXPIRE_DAYS=7
-APP_ENV=development
-FRONTEND_ORIGIN=http://localhost:5173
-```
-
-Start the backend from `backend/`:
-
-```powershell
-fastapi dev main.py
-```
-
-Local API base: `http://localhost:8000`; local FastAPI documentation: `http://localhost:8000/docs`. Confirm `http://localhost:8000/api/health` returns `{"status":"ok"}`.
-
-**Frontend setup**
+**Frontend**
 
 ```powershell
 cd frontend
 npm install
+npm run build
 npm run dev
 ```
 
-Open `http://localhost:5173`. Vite proxies `/api` requests to the local backend. `VITE_API_URL` can remain blank for this same-origin setup.
-
-**Tests and production build**
-
-```powershell
-cd backend
-.\.venv\Scripts\Activate.ps1
-python -m unittest discover -s tests -v
-
-cd ..\frontend
-npm run build
-```
-
-**Demo accounts and records:** The submission requires at least two admin and three normal-user demo accounts. The repository has no documented demo-account seed/list, and the test accounts are temporary users in an isolated SQLite test database. Production/demo accounts were not inspected or created for this report. **Create and verify the five approved demo accounts and realistic sample records before the demo.** Put their IDs/passwords only in the PDF appendix, never in `FINAL_REPORT.md` or Git. Include owner, member, and non-member roles in the group demonstration.
+Leave `VITE_API_URL` blank for the local Vite proxy or same-origin Vercel API rewrite.
 
 ## E2. GitHub Work
 
-The remote is `2222497-gif/2222497-Zarin-smart-campus-lost-and-found`; the checked-out branch is `medha-frontend` at `9c8f6dc`. The entries below come from the GitHub issue/PR list and local commit metadata; they are not a claim that every implementation area had a separate issue or pull request.
+**Table 20. GitHub pull requests and merge status**
 
-**Table 30. Issues, pull requests, and delivery**
-
-| Reference | Title/status | What it delivered / note |
+| Pull request | Status | Verified purpose |
 |---|---|---|
-| Issue [#1](https://github.com/2222497-gif/2222497-Zarin-smart-campus-lost-and-found/issues/1) | Add project documentation: PRD, SRS, TDD — Open | Documentation tracking issue; still shown open in the repository at inspection |
-| PR [#2](https://github.com/2222497-gif/2222497-Zarin-smart-campus-lost-and-found/pull/2) | docs-addition — Open | Documentation pull request; not merged at inspection |
-| Issue [#3](https://github.com/2222497-gif/2222497-Zarin-smart-campus-lost-and-found/issues/3) | Implement Lost and Found Item CRUD Operations — Closed | CRUD feature work |
-| PR [#4](https://github.com/2222497-gif/2222497-Zarin-smart-campus-lost-and-found/pull/4) | Implement Lost and Found Item CRUD Operations — Merged | Merged CRUD implementation from `feature/issue-3-crud-operations` |
-| Auth, refresh/session, RBAC/groups, admin, deployment | No separate issue/PR link established in the inspected issue/PR list | These features appear in later repository commits; add any actual feature-specific links if they exist |
+| PR #2 | Closed and merged | Documentation PRD |
+| PR #4 | Closed and merged | Item CRUD operations |
+| PR #5 | Closed and merged | Frontend |
+| PR #6 | Closed and merged | SRS documentation |
+| PR #7 | Closed and merged | TDD documentation |
 
-**Commit history and work division**
+There are no open pull requests according to the GitHub data inspected on 1 December 2026.
 
-- `878d508` — Initial commit (Git author: `2222497-gif`).
-- `14b1093` — title updated (Git author: `2222497-gif`).
-- `699645b` — Create crud_notes.md (Git author: `2222497-gif`).
-- `3791abc` — merge of PR #4 (Git author: `2222497-gif`).
-- `897bd22` — Build Campus Lost and Found frontend (Git author shown as `Zarin`).
-- `373d1bf` — Complete campus lost-and-found application (Git author shown as `Zarin`).
-- `9c8f6dc` — Document verified deployment blockers (Git author shown as `Zarin`; latest verified production commit supplied for this report).
+**Table 21. Issues**
 
-Git author labels are copied from repository metadata; the student should confirm the personal contribution statement and any team allocation before submission. No formal per-person issue/task allocation was found.
+| Issue | Status | Verified purpose |
+|---|---|---|
+| Issue #1 | Closed | PRD/SRS/TDD documentation |
+| Issue #3 | Closed | Complete item CRUD |
+
+There are no open issues according to the GitHub data inspected on 1 December 2026.
+
+**Commits**
+
+- The latest main-branch commit returned by GitHub was `6729feca66d68...`, titled “Update FINAL_REPORT.md,” dated 30 November 2026.
+- Local `git log` also showed recent commits `933b3c5`, `0e8e7e6`, `9c8f6dc`, and `373d1bf`.
+- Commit `3791abc` is the merged commit for PR #4.
+- The report must not imply that any commit other than those verified above introduced a feature unless the commit diff confirms it.
 
 ## E3. Limitations
 
-- Required submission artifacts are still pending: final report PDF, screenshots S1-S21, 5-8 minute video, submission form details, and PDF appendix with verified demo-account credentials.
-- The required two admin and three user demo accounts, group owner/member/non-member set, and realistic demonstration records are not documented or verified. No credentials have been invented.
-- The refresh token is returned in JSON and kept in `localStorage`; the instructor sample's HttpOnly-cookie requirement is not met.
-- No password pepper is implemented. Password-change behavior does not explicitly revoke all other sessions.
-- Admin support is partial: no user-detail screen, admin session revocation, bulk actions, content/group moderation, filterable audit log, or grouped/filterable security view. CSV export ignores UI filters and exports all audit rows.
-- Admin ban actions do not accept a reason and do not protect another admin from being banned. The self-ban and self-demotion checks are present.
-- Login rate limiting is keyed by email and recent failed attempts; it is not IP-based and lacks a dedicated automated test.
-- Group permissions are fixed owner/member rules; individual permission assignment/configuration is not implemented.
-- `create_all()` plus the additive `items.group_id` helper is not a general schema migration framework. Existing-row preservation was tested with SQLite, but production Neon schema/migration state was not separately inspected.
-- The authorization helper loads an item by ID before checking ownership rather than always constraining the initial query by owner ID.
-- Image data is sent as a base64 data URL and stored in the item field; no external image/object storage is configured.
-- The backend routes are concentrated in `main.py` and most frontend state, screens, and request functions are in `App.tsx`; there are no separate service/repository/page modules.
-- No response-time benchmark, accessibility audit, broad browser/device matrix, or exhaustive security assessment is documented.
-- The API documentation URL and screenshots of Vercel configuration/live test output remain unverified/unprovided.
+The implementation is substantial but does not satisfy every advanced instructor-sample feature. The principal limitations are:
+
+1. Refresh tokens are in `localStorage`, not Secure HttpOnly cookies.
+2. No password pepper, password reset, or email verification is implemented.
+3. Group permissions are fixed by owner/member rather than configurable per member.
+4. Admins cannot view one user's detail, sessions, or activity history.
+5. Admin cross-user session revocation is absent.
+6. Bulk administration/moderation and affected/skipped counts are absent.
+7. Audit lists lack filters; login-attempt records lack grouping/filtering.
+8. An admin may ban or demote another admin.
+9. Live production database contents and Vercel environment values were not inspected.
+10. The screenshot PDFs are committed on `medha-frontend`, while PRD/SRS/TDD are on `main`; the documentation files are not included in the local feature-branch checkout. A separate final-report PDF is not available.
 
 ## E4. Future Work
 
-1. Replace localStorage refresh-token storage with a reviewed HttpOnly-cookie flow and add appropriate CSRF protections.
-2. Enforce admin safety so one admin cannot ban or demote another admin; add dedicated tests for admin safety and banned-user rejection.
-3. Complete admin user detail, admin session revocation, content/group moderation, bulk actions, filtered audit logs, and a filterable security view.
-4. Decide whether configurable per-member group permissions are required; if so, add a permission model, owner-only API, UI, and matrix tests.
-5. Add a managed migration process and verify the production Neon schema without risking existing records.
-6. Add verified demo-account/data preparation instructions, then capture the required screenshots and 5-8 minute demo.
-7. Add frontend flow tests, measured response-time targets, and documented browser/accessibility verification.
+Future implementation should prioritize:
+
+- Secure HttpOnly refresh cookies, CSRF protection, and token rotation telemetry.
+- Password pepper, password recovery, email verification, and MFA.
+- A dedicated user-detail and cross-user session administration view.
+- Configurable group permissions or a documented fixed-permission model.
+- Audit and login-attempt filters, grouping, and exports.
+- Bulk moderation with affected/skipped reporting.
+- Admin safety rules preventing one admin from banning or demoting another admin.
+- Explicit deployment/CORS/secret configuration checks.
+- Browser, network, mobile, and accessibility automation.
+- Realistic seed/demo data with approved test accounts held outside source control.
 
 ## E5. Sources, Libraries and Tools
 
-**Table 31. Sources, libraries, and tools**
+**Table 22. Sources, libraries, and tools**
 
-| Name/version or link | Use |
-|---|---|
-| React `^19.3.0`, TypeScript `^7.0.2`, Vite `^8.3.2` | Frontend application and production build |
-| FastAPI `[standard]>=0.141.1`, Python `>=3.10` | Backend API |
-| SQLAlchemy `>=2.0`, psycopg `[binary]>=3.2` | ORM and PostgreSQL connectivity |
-| `pwdlib[argon2]>=0.4.2` | Password hash and verify using the library's recommended configuration |
-| PyJWT `>=2.10.0` | Access-token encoding and validation |
-| Python `unittest`, FastAPI `TestClient`, SQLite | Backend API tests |
-| Vercel Services | Production hosting and API/frontend routing |
-| Git and GitHub | Version control, issues, and pull requests |
-| RFC 7519 and the FastAPI, SQLAlchemy, React, and Vercel official documentation (links in B1) | Relevant references for JWT terminology, implementation, and platform behavior; confirm which were actually consulted |
-| VS Code and GitHub Copilot / AI coding assistant | Coding assistance, debugging, test/report drafting. The student must review the final implementation, verify the recorded results, and be able to explain each submitted feature; adjust this disclosure if the actual use differs. |
-| Browser developer tools | Intended evidence capture for network, token-expiry, and API behavior; required screenshots remain pending |
+| Item | Purpose | Version/status |
+|---|---|---|
+| React | Frontend UI | 19.3.0 in package manifest |
+| React DOM | Browser rendering | 19.3.0 in package manifest |
+| Vite | Frontend build/development | 8.3.2 |
+| TypeScript | Frontend typing | 7.0.2 |
+| FastAPI | Backend framework | 0.141.1 or newer in dependency constraint |
+| SQLAlchemy | ORM | 2.x or newer in dependency constraint |
+| psycopg | PostgreSQL driver | 3.2 or newer in dependency constraint |
+| PyJWT | JWT operations | 2.10.0 or newer |
+| `pwdlib[argon2]` | Password hashing | 0.4.2 or newer |
+| Pydantic | Request/response schemas | Provided by FastAPI |
+| Python `unittest` | Backend test runner | Standard library |
+| Vercel | Frontend/API deployment | Live endpoints verified |
+| Git and GitHub | Source control and project history | Verified pull requests/issues/commits |
+| Browser screenshots | Running UI evidence | Screenshot PDFs versioned on `medha-frontend`; 14 corresponding PNGs and the demo recording are local workspace files |
+| Browser developer tools | Intended for network/token evidence | Evidence unavailable for the 21-item capture |
 
-**Conclusion:** The existing React/FastAPI application and public Vercel deployment are documented with implementation and verification boundaries. The report is structurally complete against the instructor's Parts A-E and evidence checklist, but the project submission is not evidence-complete: missing/partial requirements, demo-account preparation, live documentation confirmation, screenshots, final PDF, demo video, and form information remain explicit submission actions.
-## Application Screenshots
+## Conclusion
 
-### User Interface Screenshots
-[View User Screenshots (PDF)](users_ss.pdf)
+Smart Campus Lost and Found is an implemented full-stack application with persistent item/group data, authentication, session rotation/revocation, role and group authorization, administrative controls, audit logging, and CSV export. The strongest verified evidence is the source implementation, 10 passing backend tests, successful frontend build, screenshot PDFs on the remote feature branch, 14 corresponding local PNGs, the local demo recording, and direct 200 responses for the live frontend, health endpoint, and item endpoint.
 
-### Admin Dashboard Screenshots
-[View Admin Screenshots (PDF)](admin_ss.pdf)
-
-### Timestamps and Notes
-[View Timestamps and Notes (PDF)](Timestamps_and_Notes.pdf)
+The report does not claim that every advanced requirement or requested screenshot is complete. Missing implementation is identified, and evidence that could not be found is marked unavailable. `/docs` returned 404 in a direct live check; the screenshot PDFs are available on the feature branch, while PRD/SRS/TDD are available on `main` but absent from the local feature-branch checkout. Production database/environment contents were not inspected.
