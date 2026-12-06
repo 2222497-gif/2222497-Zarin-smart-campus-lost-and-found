@@ -115,14 +115,31 @@ function mapItem(item: ApiItem): Item {
   }
 }
 
+function getSafeRequestError(status: number, fallback: string): string {
+  if (status === 401) {
+    return "Please log in again to continue."
+  }
+  if (status === 403) {
+    return "You do not have permission to access this information."
+  }
+  return fallback
+}
+
 export default function App() {
   const [items, setItems] = useState<Item[]>([])
+  const [itemsLoading, setItemsLoading] = useState(true)
+  const [itemsError, setItemsError] = useState("")
   const [token, setToken] = useState(
     localStorage.getItem("access_token") || ""
   )
   const [currentUser, setCurrentUser] = useState<CurrentUser | null>(null)
+  const [currentUserLoading, setCurrentUserLoading] = useState(false)
+  const [currentUserError, setCurrentUserError] = useState("")
   const [sessions, setSessions] = useState<UserSession[]>([])
+  const [sessionsError, setSessionsError] = useState("")
   const [groups, setGroups] = useState<ItemGroup[]>([])
+  const [groupsLoading, setGroupsLoading] = useState(false)
+  const [groupsError, setGroupsError] = useState("")
   const [groupMembers, setGroupMembers] = useState<
     Record<number, GroupMember[]>
   >({})
@@ -147,6 +164,8 @@ export default function App() {
   const [newPassword, setNewPassword] = useState("")
   const [profileLoading, setProfileLoading] = useState(false)
   const [passwordLoading, setPasswordLoading] = useState(false)
+  const [authError, setAuthError] = useState("")
+  const [itemSubmitLoading, setItemSubmitLoading] = useState(false)
 
   const [search, setSearch] = useState("")
   const [filter, setFilter] = useState("All")
@@ -174,6 +193,7 @@ export default function App() {
   const [adminUserPage, setAdminUserPage] = useState(0)
   const [hasNextAdminUserPage, setHasNextAdminUserPage] = useState(false)
   const [adminLoading, setAdminLoading] = useState(false)
+  const [adminError, setAdminError] = useState("")
 
   const isLoggedIn = Boolean(token)
   const isAdmin = currentUser?.role === "admin"
@@ -222,8 +242,7 @@ export default function App() {
         localStorage.setItem("session_id", String(data.session_id))
         setToken(data.access_token)
         return data.access_token
-      } catch (error) {
-        console.error("Refreshing the session failed:", error)
+      } catch {
         return null
       } finally {
         refreshRequest.current = null
@@ -265,35 +284,53 @@ export default function App() {
   async function loadSessions() {
     if (!token) {
       setSessions([])
+      setSessionsError("")
       return
     }
 
     setSessionsLoading(true)
+    setSessionsError("")
     try {
       const response = await authenticatedFetch(`${API_URL}/api/sessions`)
       if (!response.ok) {
-        throw new Error("Could not load active sessions")
+        setSessionsError(
+          getSafeRequestError(
+            response.status,
+            "Could not load active sessions. Please try again."
+          )
+        )
+        return
       }
       setSessions(await response.json())
-    } catch (error) {
-      console.error("Loading sessions failed:", error)
+    } catch {
+      setSessionsError("Could not load active sessions. Please try again.")
     } finally {
       setSessionsLoading(false)
     }
   }
 
   async function loadItems() {
+    setItemsLoading(true)
+    setItemsError("")
     try {
       const response = await authenticatedFetch(`${API_URL}/api/items`)
 
       if (!response.ok) {
-        throw new Error("Could not load items")
+        setItemsError(
+          getSafeRequestError(
+            response.status,
+            "Could not load lost and found items. Please try again."
+          )
+        )
+        return
       }
 
       const data: ApiItem[] = await response.json()
       setItems(data.map(mapItem))
-    } catch (error) {
-      console.error("Loading items failed:", error)
+    } catch {
+      setItemsError("Could not load lost and found items. Please try again.")
+    } finally {
+      setItemsLoading(false)
     }
   }
 
@@ -301,13 +338,23 @@ export default function App() {
     if (!token) {
       setGroups([])
       setGroupMembers({})
+      setGroupsError("")
+      setGroupsLoading(false)
       return
     }
 
+    setGroupsLoading(true)
+    setGroupsError("")
     try {
       const response = await authenticatedFetch(`${API_URL}/api/groups`)
       if (!response.ok) {
-        throw new Error("Could not load groups")
+        setGroupsError(
+          getSafeRequestError(
+            response.status,
+            "Could not load your groups. Please try again."
+          )
+        )
+        return
       }
 
       const data: ItemGroup[] = await response.json()
@@ -315,20 +362,37 @@ export default function App() {
       const ownedGroups = data.filter(
         (group) => group.owner_id === currentUser?.id
       )
+      let memberLoadFailed = false
       const memberLists = await Promise.all(
         ownedGroups.map(async (group) => {
           const membersResponse = await authenticatedFetch(
             `${API_URL}/api/groups/${group.id}/members`
           )
           if (!membersResponse.ok) {
-            throw new Error("Could not load group members")
+            memberLoadFailed = true
+            setGroupsError(
+              getSafeRequestError(
+                membersResponse.status,
+                "Could not load group members. Please try again."
+              )
+            )
+            return [group.id, null] as const
           }
           return [group.id, await membersResponse.json() as GroupMember[]] as const
         })
       )
-      setGroupMembers(Object.fromEntries(memberLists))
-    } catch (error) {
-      console.error("Loading groups failed:", error)
+      if (!memberLoadFailed) {
+        setGroupMembers(Object.fromEntries(
+          memberLists.filter(
+            (entry): entry is readonly [number, GroupMember[]] =>
+              entry[1] !== null
+          )
+        ))
+      }
+    } catch {
+      setGroupsError("Could not load your groups. Please try again.")
+    } finally {
+      setGroupsLoading(false)
     }
   }
 
@@ -471,9 +535,13 @@ export default function App() {
   async function loadCurrentUser() {
     if (!token) {
       setCurrentUser(null)
+      setCurrentUserError("")
+      setCurrentUserLoading(false)
       return
     }
 
+    setCurrentUserLoading(true)
+    setCurrentUserError("")
     try {
       const response = await authenticatedFetch(`${API_URL}/api/me`, {
         headers: {
@@ -482,17 +550,25 @@ export default function App() {
       })
 
       if (!response.ok) {
-        throw new Error("Session expired. Please login again.")
+        if (response.status === 401 || response.status === 403) {
+          setAuthError(
+            response.status === 401
+              ? "Please log in again to continue."
+              : "This account is banned or is not authorized to continue."
+          )
+          clearLocalSession()
+        } else {
+          setCurrentUserError("Could not load your account. Please try again.")
+        }
+        return
       }
 
       const data: CurrentUser = await response.json()
       setCurrentUser(data)
-    } catch (error) {
-      clearLocalSession()
-
-      if (error instanceof Error) {
-        alert(error.message)
-      }
+    } catch {
+      setCurrentUserError("Could not load your account. Please try again.")
+    } finally {
+      setCurrentUserLoading(false)
     }
   }
 
@@ -522,6 +598,7 @@ export default function App() {
   async function handleAuth(event: FormEvent<HTMLFormElement>) {
     event.preventDefault()
     setAuthLoading(true)
+    setAuthError("")
 
     try {
       const register = authMode === "register"
@@ -544,7 +621,33 @@ export default function App() {
       const data = await response.json()
 
       if (!response.ok) {
-        throw new Error(data.detail || "Authentication failed")
+        if (response.status === 401) {
+          if (
+            authMode === "login" &&
+            data.detail === "Invalid email or password"
+          ) {
+            setAuthError("Invalid email or password")
+          } else {
+            setAuthError("Could not create your account.")
+          }
+        } else if (response.status === 403) {
+          setAuthError(
+            data.detail === "Account is banned"
+              ? "Account is banned"
+              : "This account is not authorized to continue."
+          )
+        } else if (response.status === 409) {
+          setAuthError(
+            data.detail === "Email already registered"
+              ? "Email already registered"
+              : "Could not create your account."
+          )
+        } else if (response.status === 429) {
+          setAuthError("Too many attempts. Please wait and try again.")
+        } else {
+          setAuthError("Authentication failed. Please try again.")
+        }
+        return
       }
 
       if (register) {
@@ -559,12 +662,8 @@ export default function App() {
         setPassword("")
         alert("Login successful!")
       }
-    } catch (error) {
-      alert(
-        error instanceof Error
-          ? error.message
-          : "Something went wrong"
-      )
+    } catch {
+      setAuthError("Authentication failed. Please check your connection and try again.")
     } finally {
       setAuthLoading(false)
     }
@@ -709,6 +808,7 @@ export default function App() {
     }
 
     const editing = editingId !== null
+    setItemSubmitLoading(true)
 
     try {
       const response = await authenticatedFetch(
@@ -742,7 +842,12 @@ export default function App() {
       const data = await response.json()
 
       if (!response.ok) {
-        throw new Error(data.detail || "Could not save item")
+        throw new Error(
+          getSafeRequestError(
+            response.status,
+            "Could not save the item. Please try again."
+          )
+        )
       }
 
       resetForm()
@@ -757,8 +862,10 @@ export default function App() {
       alert(
         error instanceof Error
           ? error.message
-          : "Something went wrong"
+          : "Could not save the item. Please try again."
       )
+    } finally {
+      setItemSubmitLoading(false)
     }
   }
 
@@ -793,8 +900,12 @@ export default function App() {
       })
 
       if (!response.ok) {
-        const data = await response.json()
-        throw new Error(data.detail || "Could not delete item")
+        throw new Error(
+          getSafeRequestError(
+            response.status,
+            "Could not delete the item. Please try again."
+          )
+        )
       }
 
       await loadItems()
@@ -803,7 +914,7 @@ export default function App() {
       alert(
         error instanceof Error
           ? error.message
-          : "Something went wrong"
+          : "Could not delete the item. Please try again."
       )
     }
   }
@@ -812,6 +923,7 @@ export default function App() {
     if (!token || !isAdmin) return
 
     setAdminLoading(true)
+    setAdminError("")
 
     try {
       const headers = {
@@ -851,11 +963,13 @@ export default function App() {
 
       if (failedIndex !== -1) {
         const failedResponse = responses[failedIndex]
-        const errorText = await failedResponse.text()
-
-        throw new Error(
-          `${endpoints[failedIndex]} returned ${failedResponse.status}: ${errorText}`
+        setAdminError(
+          getSafeRequestError(
+            failedResponse.status,
+            "Could not load the admin dashboard. Please try again."
+          )
         )
+        return
       }
 
       const [statsData, usersData, attemptsData, logsData] =
@@ -866,12 +980,8 @@ export default function App() {
       setHasNextAdminUserPage(usersData.length > ADMIN_USER_PAGE_SIZE)
       setLoginAttempts(attemptsData)
       setAuditLogs(logsData)
-    } catch (error) {
-      alert(
-        error instanceof Error
-          ? error.message
-          : "Could not load admin dashboard"
-      )
+    } catch {
+      setAdminError("Could not load the admin dashboard. Please try again.")
     } finally {
       setAdminLoading(false)
     }
@@ -1074,6 +1184,14 @@ export default function App() {
           </button>
 
           {adminLoading && <p>Loading admin information...</p>}
+          {adminError && (
+            <div className="status-panel status-error" role="alert">
+              <p>{adminError}</p>
+              <button type="button" onClick={loadAdminData} disabled={adminLoading}>
+                Retry
+              </button>
+            </div>
+          )}
 
           {stats && (
             <section className="admin-stats">
@@ -1300,9 +1418,24 @@ export default function App() {
               <option value="Found">Found Items</option>
             </select>
 
-            {visibleItems.length === 0 && (
+            {itemsLoading && (
+              <p className="status-panel" role="status">
+                Loading lost and found items...
+              </p>
+            )}
+            {itemsError && (
+              <div className="status-panel status-error" role="alert">
+                <p>{itemsError}</p>
+                <button type="button" onClick={loadItems} disabled={itemsLoading}>
+                  Retry
+                </button>
+              </div>
+            )}
+            {!itemsLoading && !itemsError && visibleItems.length === 0 && (
               <p className="empty-message">
-                No matching items found.
+                {items.length === 0
+                  ? "No lost or found items have been reported yet."
+                  : "No items match your search or filter."}
               </p>
             )}
 
@@ -1378,6 +1511,23 @@ export default function App() {
 
             {isLoggedIn ? (
               <div className="profile-panel">
+                {currentUserLoading && (
+                  <p className="status-panel" role="status">
+                    Loading your account...
+                  </p>
+                )}
+                {currentUserError && (
+                  <div className="status-panel status-error" role="alert">
+                    <p>{currentUserError}</p>
+                    <button
+                      type="button"
+                      onClick={loadCurrentUser}
+                      disabled={currentUserLoading}
+                    >
+                      Retry
+                    </button>
+                  </div>
+                )}
                 <div className="profile-summary">
                   <div className="avatar" aria-hidden="true">
                     {(currentUser?.name || "U").charAt(0).toUpperCase()}
@@ -1445,6 +1595,17 @@ export default function App() {
                   <h3 id="sessions-heading">Sessions</h3>
                   {sessionsLoading ? (
                     <p>Loading sessions...</p>
+                  ) : sessionsError ? (
+                    <div className="status-panel status-error" role="alert">
+                      <p>{sessionsError}</p>
+                      <button
+                        type="button"
+                        onClick={loadSessions}
+                        disabled={sessionsLoading}
+                      >
+                        Retry
+                      </button>
+                    </div>
                   ) : sessions.length === 0 ? (
                     <p>No sessions found.</p>
                   ) : (
@@ -1519,7 +1680,22 @@ export default function App() {
                     </button>
                   </form>
 
-                  {groups.length === 0 ? (
+                  {groupsLoading ? (
+                    <p className="status-panel" role="status">
+                      Loading groups...
+                    </p>
+                  ) : groupsError ? (
+                    <div className="status-panel status-error" role="alert">
+                      <p>{groupsError}</p>
+                      <button
+                        type="button"
+                        onClick={loadGroups}
+                        disabled={groupsLoading}
+                      >
+                        Retry
+                      </button>
+                    </div>
+                  ) : groups.length === 0 ? (
                     <p>You are not a member of any groups.</p>
                   ) : (
                     <div className="items-grid">
@@ -1607,6 +1783,11 @@ export default function App() {
               </div>
             ) : (
               <>
+                {authError && (
+                  <div className="status-panel status-error" role="alert">
+                    <p>{authError}</p>
+                  </div>
+                )}
                 <form onSubmit={handleAuth}>
                   {authMode === "register" && (
                     <>
@@ -1653,11 +1834,12 @@ export default function App() {
 
                   <button
                     type="button"
-                    onClick={() =>
+                    onClick={() => {
+                      setAuthError("")
                       setAuthMode(
                         authMode === "login" ? "register" : "login"
                       )
-                    }
+                    }}
                   >
                     {authMode === "login" ? "Register" : "Login"}
                   </button>
@@ -1776,8 +1958,14 @@ export default function App() {
                 />
               )}
 
-              <button type="submit">
-                {editingId !== null ? "Save Changes" : "Submit Report"}
+              <button type="submit" disabled={itemSubmitLoading}>
+                {itemSubmitLoading
+                  ? editingId !== null
+                    ? "Saving..."
+                    : "Submitting..."
+                  : editingId !== null
+                    ? "Save Changes"
+                    : "Submit Report"}
               </button>
 
               {editingId !== null && (

@@ -438,6 +438,29 @@ button:hover:not(:disabled) {
   padding: 32px;
   background: #f9fbfd;
   color: var(--muted);
+}
+
+.status-panel {
+  width: 100%;
+  margin: 16px 0;
+  border-radius: 12px;
+  padding: 14px 16px;
+  background: #eef5fc;
+  color: var(--navy);
+}
+
+.status-panel p {
+  margin: 0;
+}
+
+.status-panel button {
+  margin-top: 10px;
+}
+
+.status-error {
+  border: 1px solid #e1b7bb;
+  background: #fff7f7;
+  color: #8a3740;
   text-align: center;
 }
 
