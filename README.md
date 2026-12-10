@@ -8,8 +8,18 @@ group-scoped item sharing, and an admin dashboard with audit export.
 
 - `backend/` — FastAPI routes, SQLAlchemy models, authentication, RBAC, and tests.
 - `frontend/` — React and TypeScript application built with Vite.
-- `vercel.json` — routes `/api/*` to the backend service and other paths to the
-  frontend service.
+- `vercel.json` — routes `/api/*` and FastAPI documentation paths to the backend;
+  other paths go to the frontend.
+
+## Deployment and demo
+
+- Frontend: <https://campus-lost-found-medha.vercel.app> (reported HTTP 200 on
+  1 December 2026).
+- API documentation: <https://campus-lost-found-medha.vercel.app/docs>. The
+  current Vercel configuration routes this path to FastAPI; live verification is
+  pending deployment of that configuration. It previously returned HTTP 404.
+- Demo accounts: the checklist calls for a regular user and an administrator,
+  but no approved account identifiers are documented in the repository.
 
 ## Run locally
 

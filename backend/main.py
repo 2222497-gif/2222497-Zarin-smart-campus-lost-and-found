@@ -1,5 +1,6 @@
 
 from pathlib import Path
+import logging
 import os
 from datetime import datetime, timedelta, timezone
 import json
@@ -15,7 +16,7 @@ from fastapi import (
     Request
 )
 from fastapi.staticfiles import StaticFiles
-from fastapi.responses import StreamingResponse
+from fastapi.responses import JSONResponse, StreamingResponse
 
 from sqlalchemy import and_, desc, func, inspect, or_, text
 from sqlalchemy.orm import Session
@@ -82,6 +83,19 @@ from fastapi.middleware.cors import CORSMiddleware
 
 
 app = FastAPI(title="Campus Lost and Found API")
+logger = logging.getLogger(__name__)
+
+
+@app.exception_handler(Exception)
+async def unexpected_exception_handler(request: Request, exc: Exception):
+    logger.error(
+        "Unhandled server exception",
+        exc_info=(type(exc), exc, exc.__traceback__)
+    )
+    return JSONResponse(
+        status_code=500,
+        content={"detail": "Internal server error"}
+    )
 
 def get_allowed_origins(
     configured_origins: str,

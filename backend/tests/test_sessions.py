@@ -11,6 +11,7 @@ from auth import ALGORITHM, SECRET_KEY
 from database import Base, get_db
 from main import app, ensure_item_group_column, get_allowed_origins
 from models import Item, User
+from rbac import get_current_user
 
 
 class SessionLifecycleTests(unittest.TestCase):
@@ -87,6 +88,40 @@ class SessionLifecycleTests(unittest.TestCase):
         )
         self.assertEqual(response.status_code, 200, response.text)
         return response.json()
+
+    def test_http_and_validation_errors_keep_default_responses(self):
+        authentication_error = self.client.get("/api/me")
+        self.assertEqual(authentication_error.status_code, 401)
+        self.assertEqual(
+            authentication_error.json(),
+            {"detail": "Authentication required"},
+        )
+
+        validation_error = self.client.post("/api/register", json={})
+        self.assertEqual(validation_error.status_code, 422)
+        self.assertIsInstance(validation_error.json()["detail"], list)
+
+    def test_unexpected_exceptions_return_safe_json(self):
+        def raise_unexpected_error():
+            raise RuntimeError("sensitive internal details")
+
+        original_dependency = app.dependency_overrides.get(get_current_user)
+        app.dependency_overrides[get_current_user] = raise_unexpected_error
+        try:
+            with TestClient(app, raise_server_exceptions=False) as client:
+                response = client.get("/api/me")
+        finally:
+            if original_dependency is None:
+                app.dependency_overrides.pop(get_current_user, None)
+            else:
+                app.dependency_overrides[get_current_user] = original_dependency
+
+        self.assertEqual(response.status_code, 500)
+        self.assertEqual(
+            response.json(),
+            {"detail": "Internal server error"},
+        )
+        self.assertNotIn("sensitive internal details", response.text)
 
     def test_production_cors_excludes_local_origins(self):
         production_origins = get_allowed_origins(
@@ -395,6 +430,40 @@ class SessionLifecycleTests(unittest.TestCase):
                 json={"item_name": "Updated by owner"},
             ).status_code,
             200,
+        )
+
+    def test_owner_can_delete_item(self):
+        login = self.register_and_login()
+        headers = {
+            "Authorization": f"Bearer {login['access_token']}"
+        }
+        created_item = self.client.post(
+            "/api/items",
+            headers=headers,
+            json={
+                "item_name": "Lost keys",
+                "item_type": "Lost",
+                "location": "Library",
+                "date": "2026-11-26",
+                "description": "A set of keys",
+                "contact": "123456789",
+                "email": "session@example.com",
+            },
+        )
+        self.assertEqual(created_item.status_code, 201, created_item.text)
+        item_id = created_item.json()["id"]
+
+        deleted_item = self.client.delete(
+            f"/api/items/{item_id}",
+            headers=headers,
+        )
+        self.assertEqual(deleted_item.status_code, 200, deleted_item.text)
+        self.assertEqual(
+            self.client.get(
+                f"/api/items/{item_id}",
+                headers=headers,
+            ).status_code,
+            404,
         )
 
     def test_group_roles_visibility_membership_and_item_preservation(self):
